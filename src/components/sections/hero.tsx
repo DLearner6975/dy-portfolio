@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from '@tanstack/react-router'
+import { ArrowRight, Sparkles } from 'lucide-react'
 
 export function Hero() {
   return (
@@ -55,5 +55,5 @@ export function Hero() {
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Download,
   Linkedin,
@@ -16,214 +16,211 @@ import {
   X,
   Filter,
   Code2,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import { techLinks } from "@/lib/tech-links";
-import { ElevatedCard } from "@/components/ui/elevated-card";
+} from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { techLinks } from '@/lib/tech-links'
+import { ElevatedCard } from '@/components/ui/elevated-card'
 
-export const Route = createFileRoute("/resume")({
+export const Route = createFileRoute('/resume')({
   head: () => ({
     meta: [
-      { title: "Resume — Doran Yilla | Full Stack Software Engineer" },
+      { title: 'Resume — Doran Yilla | Full Stack Software Engineer' },
       {
-        name: "description",
+        name: 'description',
         content:
-          "Doran Yilla — Full Stack Software Engineer with 13+ years building cloud-native apps in React, Next.js, Node.js and .NET on AWS and Azure.",
+          'Doran Yilla — Full Stack Software Engineer with 13+ years building cloud-native apps in React, Next.js, Node.js and .NET on AWS and Azure.',
       },
-      { property: "og:title", content: "Resume — Doran Yilla" },
+      { property: 'og:title', content: 'Resume — Doran Yilla' },
       {
-        property: "og:description",
+        property: 'og:description',
         content:
-          "Full Stack Engineer • 13+ years • React, Next.js, Node, .NET • AWS + Azure • AI-assisted development.",
+          'Full Stack Engineer • 13+ years • React, Next.js, Node, .NET • AWS + Azure • AI-assisted development.',
       },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: 'og:type', content: 'profile' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
   }),
   component: ResumePage,
-});
+})
 
 // ---------- data ----------
 
 const stats = [
-  { value: 13, suffix: "+", label: "Years Experience" },
-  { value: 4, suffix: "", label: "Companies" },
-  { value: 20, suffix: "+", label: "Technologies" },
-  { value: 2, suffix: "", label: "Clouds — AWS + Azure" },
-];
+  { value: 13, suffix: '+', label: 'Years Experience' },
+  { value: 4, suffix: '', label: 'Companies' },
+  { value: 20, suffix: '+', label: 'Technologies' },
+  { value: 2, suffix: '', label: 'Clouds — AWS + Azure' },
+]
 
 type StackGroup = {
-  title: string;
-  icon: React.ElementType;
-  description: string;
-  items: string[];
-};
+  title: string
+  icon: React.ElementType
+  description: string
+  items: string[]
+}
 
 const stack: StackGroup[] = [
   {
-    title: "Frontend",
+    title: 'Frontend',
     icon: Layout,
-    description: "Interfaces, design systems & state management",
+    description: 'Interfaces, design systems & state management',
     items: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
-      "Material UI",
-      "TanStack Query",
-      "Redux",
+      'React',
+      'Next.js',
+      'TypeScript',
+      'JavaScript',
+      'Tailwind CSS',
+      'Material UI',
+      'TanStack Query',
+      'Redux',
     ],
   },
   {
-    title: "Backend",
+    title: 'Backend',
     icon: Server,
-    description: "APIs, services & business logic",
-    items: ["Node.js", "Express", ".NET", "C#", "GraphQL", "REST"],
+    description: 'APIs, services & business logic',
+    items: ['Node.js', 'Express', '.NET', 'C#', 'GraphQL', 'REST'],
   },
   {
-    title: "Cloud",
+    title: 'Cloud',
     icon: Cloud,
-    description: "Infrastructure, platforms & DevOps",
-    items: ["AWS", "Azure", "Docker", "CI/CD", "GitHub Actions"],
+    description: 'Infrastructure, platforms & DevOps',
+    items: ['AWS', 'Azure', 'Docker', 'CI/CD', 'GitHub Actions'],
   },
   {
-    title: "Database",
+    title: 'Database',
     icon: Database,
-    description: "Relational data modeling & storage",
-    items: ["PostgreSQL", "MySQL", "SQL Server", "Oracle"],
+    description: 'Relational data modeling & storage',
+    items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Oracle'],
   },
-];
+]
 
 const timeline = [
   {
-    period: "2023 — 2026",
-    company: "Dynamo Technologies",
-    role: "Senior Consultant — Full Stack Engineer",
-    tags: ["React", "Next.js", "Azure", "Node.js", "GraphQL"],
+    period: '2023 — 2026',
+    company: 'Dynamo Technologies',
+    role: 'Senior Consultant — Full Stack Engineer',
+    tags: ['React', 'Next.js', 'Azure', 'Node.js', 'GraphQL'],
     bullets: [
-      "Built cloud-native architecture on Azure App Service + Functions",
-      "Designed GraphQL & REST APIs secured by Microsoft Entra ID",
-      "TanStack Query for state; PWAs with offline caching",
-      "AI-assisted development with Copilot & Cursor",
+      'Built cloud-native architecture on Azure App Service + Functions',
+      'Designed GraphQL & REST APIs secured by Microsoft Entra ID',
+      'TanStack Query for state; PWAs with offline caching',
+      'AI-assisted development with Copilot & Cursor',
     ],
   },
   {
-    period: "2020 — 2023",
-    company: "On3",
-    role: "Software Engineer — Frontend Focused",
-    tags: ["React", "Next.js", "AWS", "Lambda", "S3", "CloudFront"],
+    period: '2020 — 2023',
+    company: 'On3',
+    role: 'Software Engineer — Frontend Focused',
+    tags: ['React', 'Next.js', 'AWS', 'Lambda', 'S3', 'CloudFront'],
     bullets: [
-      "SSR + SSG with Next.js behind CloudFront for global low-latency delivery",
-      "Serverless media pipelines using Lambda + S3 event triggers",
-      "Shipped React Native apps to App Store & Google Play",
-      "Performance optimization at scale for high-traffic spikes",
+      'SSR + SSG with Next.js behind CloudFront for global low-latency delivery',
+      'Serverless media pipelines using Lambda + S3 event triggers',
+      'Shipped React Native apps to App Store & Google Play',
+      'Performance optimization at scale for high-traffic spikes',
     ],
   },
   {
-    period: "2015 — 2020",
-    company: "Eduphoria",
-    role: "Software Engineer — Full Stack",
-    tags: ["React", ".NET Core", "AWS", "Aurora", "DynamoDB", "ECS"],
+    period: '2015 — 2020',
+    company: 'Eduphoria',
+    role: 'Software Engineer — Full Stack',
+    tags: ['React', '.NET Core', 'AWS', 'Aurora', 'DynamoDB', 'ECS'],
     bullets: [
-      "Full-stack React + .NET Core + Web API solutions",
-      "Containerized modernization on AWS ECS",
-      "Dual-database strategy: Aurora + DynamoDB for query efficiency",
+      'Full-stack React + .NET Core + Web API solutions',
+      'Containerized modernization on AWS ECS',
+      'Dual-database strategy: Aurora + DynamoDB for query efficiency',
     ],
   },
   {
-    period: "2013 — 2015",
-    company: "City of Houston",
-    role: "Application Developer",
-    tags: ["ASP.NET", "MVC", "SQL Server", "Oracle", "Entity Framework"],
+    period: '2013 — 2015',
+    company: 'City of Houston',
+    role: 'Application Developer',
+    tags: ['ASP.NET', 'MVC', 'SQL Server', 'Oracle', 'Entity Framework'],
     bullets: [
-      "Modernized legacy ASP.NET Web apps to ASP.NET MVC + Kendo UI",
-      "T-SQL, stored procedures, and Entity Framework CRUD",
-      "Automated web testing with NUnit and WatiN",
+      'Modernized legacy ASP.NET Web apps to ASP.NET MVC + Kendo UI',
+      'T-SQL, stored procedures, and Entity Framework CRUD',
+      'Automated web testing with NUnit and WatiN',
     ],
   },
-];
+]
 
 const techFrequency = (() => {
-  const counts: Record<string, number> = {};
+  const counts: Record<string, number> = {}
   for (const job of timeline) {
     for (const tag of job.tags) {
-      counts[tag] = (counts[tag] || 0) + 1;
+      counts[tag] = (counts[tag] || 0) + 1
     }
   }
-  return counts;
-})();
+  return counts
+})()
 
 const achievements = [
-  "Built cloud-native architectures on Azure App Service and Functions",
-  "Developed scalable React and Next.js platforms serving high traffic",
-  "Improved performance with SSR, CloudFront and CDN strategies",
-  "Designed REST and GraphQL APIs with enterprise-grade auth",
-  "Led modernization of legacy applications into cloud-native systems",
-  "Accelerated delivery using AI tools like Cursor and GitHub Copilot",
-];
-
+  'Built cloud-native architectures on Azure App Service and Functions',
+  'Developed scalable React and Next.js platforms serving high traffic',
+  'Improved performance with SSR, CloudFront and CDN strategies',
+  'Designed REST and GraphQL APIs with enterprise-grade auth',
+  'Led modernization of legacy applications into cloud-native systems',
+  'Accelerated delivery using AI tools like Cursor and GitHub Copilot',
+]
 
 const education = [
   {
-    degree: "Bachelor of Professional Studies",
-    school: "University of Southern Indiana",
-    meta: "2019 · Individualized Studies",
+    degree: 'Bachelor of Professional Studies',
+    school: 'University of Southern Indiana',
+    meta: '2019 · Individualized Studies',
   },
   {
-    degree: "Bachelor of Science — Kinesiology",
-    school: "Western Illinois University",
-    meta: "Minor: Computer Science · Football Scholarship · 2-Year Letterman",
+    degree: 'Bachelor of Science — Kinesiology',
+    school: 'Western Illinois University',
+    meta: 'Minor: Computer Science · Football Scholarship · 2-Year Letterman',
   },
   {
-    degree: "Associate of Arts & Sciences",
-    school: "Kilgore College",
-    meta: "Football Scholarship · Two-time All-Conference · Team Captain",
+    degree: 'Associate of Arts & Sciences',
+    school: 'Kilgore College',
+    meta: 'Football Scholarship · Two-time All-Conference · Team Captain',
   },
-];
+]
 
 // ---------- helpers ----------
 
-
-
 function useInView<T extends HTMLElement>(threshold = 0.2) {
-  const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(false);
+  const ref = useRef<T | null>(null)
+  const [inView, setInView] = useState(false)
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const el = ref.current
+    if (!el) return
     const io = new IntersectionObserver(
       ([e]) => e.isIntersecting && (setInView(true), io.disconnect()),
       { threshold },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-  return { ref, inView };
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [threshold])
+  return { ref, inView }
 }
 
-function CountUp({ end, suffix = "" }: { end: number; suffix?: string }) {
-  const { ref, inView } = useInView<HTMLSpanElement>(0.4);
-  const [n, setN] = useState(0);
+function CountUp({ end, suffix = '' }: { end: number; suffix?: string }) {
+  const { ref, inView } = useInView<HTMLSpanElement>(0.4)
+  const [n, setN] = useState(0)
   useEffect(() => {
-    if (!inView) return;
-    const duration = 1200;
-    const start = performance.now();
-    let raf = 0;
+    if (!inView) return
+    const duration = 1200
+    const start = performance.now()
+    let raf = 0
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
-      setN(Math.round(end * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, end]);
+      const p = Math.min(1, (t - start) / duration)
+      setN(Math.round(end * (1 - Math.pow(1 - p, 3))))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, end])
   return (
     <span ref={ref}>
       {n}
       {suffix}
     </span>
-  );
+  )
 }
 
 function TechBadge({
@@ -231,52 +228,56 @@ function TechBadge({
   active,
   onClick,
 }: {
-  name: string;
-  active?: boolean;
-  onClick?: (e: React.MouseEvent) => void;
+  name: string
+  active?: boolean
+  onClick?: (e: React.MouseEvent) => void
 }) {
-  const href = techLinks[name];
+  const href = techLinks[name]
   const cls = cn(
-    "rounded-full border px-3 py-1 text-xs font-medium transition-all",
+    'rounded-full border px-3 py-1 text-xs font-medium transition-all',
     active
-      ? "border-primary/50 bg-primary/15 text-primary shadow-[0_0_18px_-6px_var(--glow)] -translate-y-0.5"
-      : "border-border bg-surface text-muted-foreground hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-[0_0_20px_-8px_var(--glow)]",
-  );
-  const body = (
-    <span className={cls}>
-      {name}
-    </span>
-  );
+      ? 'border-primary/50 bg-primary/15 text-primary shadow-[0_0_18px_-6px_var(--glow)] -translate-y-0.5'
+      : 'border-border bg-surface text-muted-foreground hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-[0_0_20px_-8px_var(--glow)]',
+  )
+  const body = <span className={cls}>{name}</span>
   if (onClick) {
     return (
       <button type="button" onClick={onClick} className="inline-block">
         {body}
       </button>
-    );
+    )
   }
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-block">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block"
+    >
       {body}
     </a>
   ) : (
     <span className="inline-block">{body}</span>
-  );
+  )
 }
 
 function FrequencyDots({ count, max }: { count: number; max: number }) {
   return (
-    <span className="inline-flex items-center gap-0.5" aria-label={`Used in ${count} role${count === 1 ? "" : "s"}`}>
+    <span
+      className="inline-flex items-center gap-0.5"
+      aria-label={`Used in ${count} role${count === 1 ? '' : 's'}`}
+    >
       {Array.from({ length: max }).map((_, i) => (
         <span
           key={i}
           className={cn(
-            "h-1 w-1 rounded-full",
-            i < count ? "bg-primary" : "bg-border",
+            'h-1 w-1 rounded-full',
+            i < count ? 'bg-primary' : 'bg-border',
           )}
         />
       ))}
     </span>
-  );
+  )
 }
 
 function TechStackSection({
@@ -284,16 +285,16 @@ function TechStackSection({
   setTechFilter,
   setActiveJobIdx,
 }: {
-  techFilter: string | null;
-  setTechFilter: (t: string | null) => void;
-  setActiveJobIdx: (i: number) => void;
+  techFilter: string | null
+  setTechFilter: (t: string | null) => void
+  setActiveJobIdx: (i: number) => void
 }) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string | "all">("all");
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<string | 'all'>('all')
   const maxFreq = useMemo(
     () => Math.max(...Object.values(techFrequency), 1),
     [],
-  );
+  )
 
   const filteredStack = useMemo(() => {
     return stack
@@ -301,32 +302,32 @@ function TechStackSection({
         ...group,
         items: group.items.filter(
           (t) =>
-            (category === "all" || group.title === category) &&
+            (category === 'all' || group.title === category) &&
             t.toLowerCase().includes(query.toLowerCase()),
         ),
       }))
-      .filter((group) => group.items.length > 0);
-  }, [category, query]);
+      .filter((group) => group.items.length > 0)
+  }, [category, query])
 
-  const isFilteredView = category !== "all" || query.length > 0;
+  const isFilteredView = category !== 'all' || query.length > 0
 
-  const allTechCount = stack.flatMap((g) => g.items).length;
-  const visibleCount = filteredStack.flatMap((g) => g.items).length;
+  const allTechCount = stack.flatMap((g) => g.items).length
+  const visibleCount = filteredStack.flatMap((g) => g.items).length
 
   const onTechClick = (tech: string) => {
-    const already = techFilter === tech;
-    const next = already ? null : tech;
-    setTechFilter(next);
+    const already = techFilter === tech
+    const next = already ? null : tech
+    setTechFilter(next)
 
     if (next) {
-      const firstMatch = timeline.findIndex((j) => j.tags.includes(next));
+      const firstMatch = timeline.findIndex((j) => j.tags.includes(next))
       if (firstMatch >= 0) {
-        setActiveJobIdx(firstMatch);
-        const el = document.getElementById("experience");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveJobIdx(firstMatch)
+        const el = document.getElementById('experience')
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
     }
-  };
+  }
 
   return (
     <section className="relative py-20">
@@ -362,7 +363,7 @@ function TechStackSection({
               {query && (
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
+                  onClick={() => setQuery('')}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground"
                   aria-label="Clear search"
                 >
@@ -390,66 +391,65 @@ function TechStackSection({
         <div className="mb-8 flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setCategory("all")}
+            onClick={() => setCategory('all')}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all",
-              category === "all"
-                ? "border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]"
-                : "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground",
+              'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all',
+              category === 'all'
+                ? 'border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]'
+                : 'border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground',
             )}
           >
             <Code2 className="h-3.5 w-3.5" />
             All
           </button>
           {stack.map((group) => {
-            const Icon = group.icon;
+            const Icon = group.icon
             return (
               <button
                 key={group.title}
                 type="button"
                 onClick={() =>
-                  setCategory(category === group.title ? "all" : group.title)
+                  setCategory(category === group.title ? 'all' : group.title)
                 }
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all",
+                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all',
                   category === group.title
-                    ? "border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]"
-                    : "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                    ? 'border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]'
+                    : 'border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground',
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {group.title}
               </button>
-            );
+            )
           })}
         </div>
 
         {/* Bento grid */}
         <div
           className={cn(
-            "grid gap-4",
+            'grid gap-4',
             isFilteredView
-              ? "mx-auto max-w-4xl md:grid-cols-2"
-              : "md:grid-cols-2 lg:grid-cols-12",
+              ? 'mx-auto max-w-4xl md:grid-cols-2'
+              : 'md:grid-cols-2 lg:grid-cols-12',
           )}
         >
           {filteredStack.map((group, gi) => {
-            const Icon = group.icon;
-            const span =
-              !isFilteredView
-                ? group.title === "Frontend"
-                  ? "lg:col-span-7 lg:row-span-2"
-                  : group.title === "Backend"
-                    ? "lg:col-span-5"
-                    : group.title === "Cloud"
-                      ? "lg:col-span-5"
-                      : "lg:col-span-12"
-                : "";
+            const Icon = group.icon
+            const span = !isFilteredView
+              ? group.title === 'Frontend'
+                ? 'lg:col-span-7 lg:row-span-2'
+                : group.title === 'Backend'
+                  ? 'lg:col-span-5'
+                  : group.title === 'Cloud'
+                    ? 'lg:col-span-5'
+                    : 'lg:col-span-12'
+              : ''
             return (
               <div
                 key={group.title}
                 className={cn(
-                  "animate-fade-in-up group relative overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-elevated hover:shadow-[0_24px_60px_-16px_var(--glow)]",
+                  'animate-fade-in-up group relative overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-elevated hover:shadow-[0_24px_60px_-16px_var(--glow)]',
                   span,
                 )}
                 style={{ animationDelay: `${gi * 80}ms` }}
@@ -480,7 +480,7 @@ function TechStackSection({
 
                 <div className="relative flex flex-wrap gap-2">
                   {group.items.map((t) => {
-                    const freq = techFrequency[t] || 0;
+                    const freq = techFrequency[t] || 0
                     return (
                       <div key={t} className="group/tech relative">
                         <TechBadge
@@ -494,15 +494,15 @@ function TechStackSection({
                           </span>
                         )}
                       </div>
-                    );
+                    )
                   })}
                 </div>
 
-                {!isFilteredView && group.title === "Frontend" && (
+                {!isFilteredView && group.title === 'Frontend' && (
                   <div className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 rounded-full bg-primary/5 blur-2xl" />
                 )}
               </div>
-            );
+            )
           })}
         </div>
 
@@ -513,7 +513,7 @@ function TechStackSection({
             </p>
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => setQuery('')}
               className="mt-2 text-sm font-medium text-primary hover:underline"
             >
               Clear search
@@ -526,14 +526,14 @@ function TechStackSection({
         </p>
       </div>
     </section>
-  );
+  )
 }
 
 // ---------- page ----------
 
 function ResumePage() {
-  const [techFilter, setTechFilter] = useState<string | null>(null);
-  const [activeJobIdx, setActiveJobIdx] = useState(0);
+  const [techFilter, setTechFilter] = useState<string | null>(null)
+  const [activeJobIdx, setActiveJobIdx] = useState(0)
 
   return (
     <main className="relative overflow-hidden">
@@ -617,7 +617,7 @@ function ResumePage() {
               style={{ animationDelay: `${i * 100}ms` }}
             >
               <div className="text-4xl font-bold text-primary md:text-5xl">
-                {typeof s.value === "number" ? (
+                {typeof s.value === 'number' ? (
                   <CountUp end={s.value} suffix={s.suffix} />
                 ) : (
                   s.value
@@ -647,9 +647,9 @@ function ResumePage() {
           </p>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Over the last 13 years I've designed systems using React,
-              Next.js, Node.js and .NET while helping teams deliver scalable
-              software on AWS and Azure.
+              Over the last 13 years I've designed systems using React, Next.js,
+              Node.js and .NET while helping teams deliver scalable software on
+              AWS and Azure.
             </p>
             <p>
               Recently I've focused heavily on AI-assisted development,
@@ -673,7 +673,6 @@ function ResumePage() {
         activeJobIdx={activeJobIdx}
         setActiveJobIdx={setActiveJobIdx}
       />
-
 
       {/* Achievements */}
       <section className="relative py-20">
@@ -704,7 +703,6 @@ function ResumePage() {
           </div>
         </div>
       </section>
-
 
       {/* Education */}
       <section className="relative py-20">
@@ -772,7 +770,7 @@ function ResumePage() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 // ---------- subcomponents ----------
@@ -783,31 +781,29 @@ function ExperienceSection({
   activeJobIdx,
   setActiveJobIdx,
 }: {
-  techFilter: string | null;
-  setTechFilter: (t: string | null) => void;
-  activeJobIdx: number;
-  setActiveJobIdx: (i: number) => void;
+  techFilter: string | null
+  setTechFilter: (t: string | null) => void
+  activeJobIdx: number
+  setActiveJobIdx: (i: number) => void
 }) {
-  const [openMobile, setOpenMobile] = useState<number>(activeJobIdx);
-  const railRef = useRef<HTMLDivElement | null>(null);
+  const [openMobile, setOpenMobile] = useState<number>(activeJobIdx)
+  const railRef = useRef<HTMLDivElement | null>(null)
 
-  const allTechs = Array.from(
-    new Set(timeline.flatMap((j) => j.tags)),
-  );
+  const allTechs = Array.from(new Set(timeline.flatMap((j) => j.tags)))
 
-  const active = timeline[activeJobIdx];
+  const active = timeline[activeJobIdx]
   const isDimmed = (i: number) =>
-    techFilter ? !timeline[i].tags.includes(techFilter) : false;
+    techFilter ? !timeline[i].tags.includes(techFilter) : false
 
   const onRailKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveJobIdx(Math.min(timeline.length - 1, activeJobIdx + 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveJobIdx(Math.max(0, activeJobIdx - 1));
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActiveJobIdx(Math.min(timeline.length - 1, activeJobIdx + 1))
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActiveJobIdx(Math.max(0, activeJobIdx - 1))
     }
-  };
+  }
 
   return (
     <section id="experience" className="relative py-14 scroll-mt-24">
@@ -826,22 +822,22 @@ function ExperienceSection({
             Filter:
           </span>
           {allTechs.map((t) => {
-            const active = techFilter === t;
+            const active = techFilter === t
             return (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTechFilter(active ? null : t)}
                 className={cn(
-                  "rounded-full border px-2.5 py-0.5 text-xs font-medium transition-all",
+                  'rounded-full border px-2.5 py-0.5 text-xs font-medium transition-all',
                   active
-                    ? "border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]"
-                    : "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                    ? 'border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]'
+                    : 'border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground',
                 )}
               >
                 {t}
               </button>
-            );
+            )
           })}
           {techFilter && (
             <button
@@ -865,8 +861,8 @@ function ExperienceSection({
             className="sticky top-24 h-fit space-y-1.5 focus:outline-none"
           >
             {timeline.map((job, i) => {
-              const isActive = i === activeJobIdx;
-              const dim = isDimmed(i);
+              const isActive = i === activeJobIdx
+              const dim = isDimmed(i)
               return (
                 <button
                   key={job.company}
@@ -874,19 +870,19 @@ function ExperienceSection({
                   aria-selected={isActive}
                   onClick={() => setActiveJobIdx(i)}
                   className={cn(
-                    "group relative flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all",
+                    'group relative flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all',
                     isActive
-                      ? "border-primary/40 bg-primary/10 shadow-[0_0_20px_-10px_var(--glow)]"
-                      : "border-border bg-surface hover:border-primary/25 hover:bg-surface-elevated",
-                    dim && "opacity-40",
+                      ? 'border-primary/40 bg-primary/10 shadow-[0_0_20px_-10px_var(--glow)]'
+                      : 'border-border bg-surface hover:border-primary/25 hover:bg-surface-elevated',
+                    dim && 'opacity-40',
                   )}
                 >
                   <span
                     className={cn(
-                      "h-2 w-2 shrink-0 rounded-full transition-all",
+                      'h-2 w-2 shrink-0 rounded-full transition-all',
                       isActive
-                        ? "bg-primary shadow-[0_0_0_4px_var(--glow)]"
-                        : "bg-border group-hover:bg-primary/50",
+                        ? 'bg-primary shadow-[0_0_0_4px_var(--glow)]'
+                        : 'bg-border group-hover:bg-primary/50',
                     )}
                   />
                   <span className="min-w-0 flex-1">
@@ -895,15 +891,15 @@ function ExperienceSection({
                     </span>
                     <span
                       className={cn(
-                        "block truncate text-sm font-semibold",
-                        isActive ? "text-foreground" : "text-foreground/80",
+                        'block truncate text-sm font-semibold',
+                        isActive ? 'text-foreground' : 'text-foreground/80',
                       )}
                     >
                       {job.company}
                     </span>
                   </span>
                 </button>
-              );
+              )
             })}
           </div>
 
@@ -915,15 +911,15 @@ function ExperienceSection({
         {/* Mobile accordion */}
         <div className="space-y-2 md:hidden">
           {timeline.map((job, i) => {
-            const open = openMobile === i;
-            const dim = isDimmed(i);
+            const open = openMobile === i
+            const dim = isDimmed(i)
             return (
               <div
                 key={job.company}
                 className={cn(
-                  "overflow-hidden rounded-xl border border-border bg-surface transition-all",
-                  open && "border-primary/30",
-                  dim && "opacity-40",
+                  'overflow-hidden rounded-xl border border-border bg-surface transition-all',
+                  open && 'border-primary/30',
+                  dim && 'opacity-40',
                 )}
               >
                 <button
@@ -934,8 +930,8 @@ function ExperienceSection({
                 >
                   <span
                     className={cn(
-                      "h-2 w-2 shrink-0 rounded-full",
-                      open ? "bg-primary" : "bg-border",
+                      'h-2 w-2 shrink-0 rounded-full',
+                      open ? 'bg-primary' : 'bg-border',
                     )}
                   />
                   <span className="min-w-0 flex-1">
@@ -951,8 +947,8 @@ function ExperienceSection({
                   </span>
                   <span
                     className={cn(
-                      "text-muted-foreground transition-transform",
-                      open && "rotate-180",
+                      'text-muted-foreground transition-transform',
+                      open && 'rotate-180',
                     )}
                     aria-hidden
                   >
@@ -980,12 +976,12 @@ function ExperienceSection({
                   </div>
                 )}
               </div>
-            );
+            )
           })}
         </div>
       </div>
     </section>
-  );
+  )
 }
 
 function DetailCard({ job }: { job: (typeof timeline)[number] }) {
@@ -1019,7 +1015,5 @@ function DetailCard({ job }: { job: (typeof timeline)[number] }) {
         ))}
       </ul>
     </ElevatedCard>
-  );
+  )
 }
-
-

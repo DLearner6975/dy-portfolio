@@ -1,14 +1,14 @@
-import { Code2, Github, Linkedin, Mail } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Code2, Github, Linkedin, Mail } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com", icon: Github },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
-  { label: "Email", href: "/contact", icon: Mail },
-];
+  { label: 'GitHub', href: 'https://github.com', icon: Github },
+  { label: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin },
+  { label: 'Email', href: '/contact', icon: Mail },
+]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="border-t border-border bg-background">
@@ -27,11 +27,11 @@ export function Footer() {
 
           <div className="flex items-center gap-4">
             {socialLinks.map((link) => {
-              const Icon = link.icon;
-              const isExternal = link.href.startsWith("http");
+              const Icon = link.icon
+              const isExternal = link.href.startsWith('http')
               const props = isExternal
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {};
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {}
 
               return (
                 <Link
@@ -43,11 +43,11 @@ export function Footer() {
                 >
                   <Icon className="h-4 w-4" />
                 </Link>
-              );
+              )
             })}
           </div>
         </div>
       </div>
     </footer>
-  );
+  )
 }

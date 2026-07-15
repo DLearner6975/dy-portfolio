@@ -1,6 +1,6 @@
-import { SectionHeader } from "@/components/ui/section-header";
-import { ProjectCard } from "@/components/ui/project-card";
-import { projects } from "@/lib/data";
+import { SectionHeader } from '@/components/ui/section-header'
+import { ProjectCard } from '@/components/ui/project-card'
+import { projects } from '@/lib/data'
 
 export function Projects() {
   return (
@@ -20,5 +20,5 @@ export function Projects() {
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-@import "tailwindcss" source(none);
+@import 'tailwindcss' source(none);
 @source "../src";
-@import "tw-animate-css";
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -69,7 +69,8 @@
   /* Custom animations */
   --animate-fade-in-up: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-fade-in: fade-in 0.6s ease-out forwards;
-  --animate-slide-in-right: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
   --animate-gradient: gradient-shift 8s ease infinite;
@@ -156,9 +157,6 @@
   --surface: oklch(0.185 0.025 264);
   --surface-elevated: oklch(0.22 0.03 264);
 }
-
-
-
 
 @layer base {
   * {
@@ -304,11 +302,8 @@
   }
 
   .bg-grid {
-    background-image: linear-gradient(
-        to right,
-        oklch(1 0 0 / 3%) 1px,
-        transparent 1px
-      ),
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 3%) 1px, transparent 1px),
       linear-gradient(to bottom, oklch(1 0 0 / 3%) 1px, transparent 1px);
     background-size: 60px 60px;
   }

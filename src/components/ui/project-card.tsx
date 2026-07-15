@@ -1,40 +1,40 @@
-import { useState } from "react";
-import { ExternalLink, Github, Plus, X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import type { Project } from "@/lib/data";
-import { techLinks } from "@/lib/tech-links";
+import { useState } from 'react'
+import { ExternalLink, Github, Plus, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { Project } from '@/lib/data'
+import { techLinks } from '@/lib/tech-links'
 
 interface ProjectCardProps {
-  project: Project;
-  index: number;
+  project: Project
+  index: number
 }
 
-const DESCRIPTION_LIMIT = 180;
-const VISIBLE_TAGS = 3;
+const DESCRIPTION_LIMIT = 180
+const VISIBLE_TAGS = 3
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
-  const [descExpanded, setDescExpanded] = useState(false);
-  const [tagsExpanded, setTagsExpanded] = useState(false);
+  const [descExpanded, setDescExpanded] = useState(false)
+  const [tagsExpanded, setTagsExpanded] = useState(false)
 
-  const isLong = project.description.length > DESCRIPTION_LIMIT;
+  const isLong = project.description.length > DESCRIPTION_LIMIT
   const displayedDescription =
     !isLong || descExpanded
       ? project.description
-      : project.description.slice(0, DESCRIPTION_LIMIT).trimEnd() + "…";
+      : project.description.slice(0, DESCRIPTION_LIMIT).trimEnd() + '…'
 
   const visibleTags = tagsExpanded
     ? project.tags
-    : project.tags.slice(0, VISIBLE_TAGS);
-  const hiddenCount = project.tags.length - VISIBLE_TAGS;
+    : project.tags.slice(0, VISIBLE_TAGS)
+  const hiddenCount = project.tags.length - VISIBLE_TAGS
 
-  const demoHref = project.links?.demo;
-  const repoHref = project.links?.repo;
+  const demoHref = project.links?.demo
+  const repoHref = project.links?.repo
 
   return (
     <article
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-elevated hover:shadow-[0_24px_60px_-16px_var(--glow)] md:p-8",
-        "animate-fade-in-up",
+        'group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-elevated hover:shadow-[0_24px_60px_-16px_var(--glow)] md:p-8',
+        'animate-fade-in-up',
       )}
       style={{ animationDelay: `${index * 150}ms` }}
     >
@@ -126,16 +126,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   className="ml-1 inline text-primary underline-offset-4 hover:underline"
                   aria-expanded={descExpanded}
                 >
-                  {descExpanded ? "Show less" : "Read more"}
+                  {descExpanded ? 'Show less' : 'Read more'}
                 </button>
               )}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
               {visibleTags.map((tag) => {
-                const href = techLinks[tag];
+                const href = techLinks[tag]
                 const baseClasses =
-                  "rounded-full border border-border bg-background/50 px-3 py-1 text-xs font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary hover:shadow-[0_0_15px_-4px_var(--glow)]";
+                  'rounded-full border border-border bg-background/50 px-3 py-1 text-xs font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary hover:shadow-[0_0_15px_-4px_var(--glow)]'
                 return href ? (
                   <a
                     key={tag}
@@ -152,7 +152,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   <span key={tag} className={baseClasses}>
                     {tag}
                   </span>
-                );
+                )
               })}
               {hiddenCount > 0 && (
                 <button
@@ -161,7 +161,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   aria-expanded={tagsExpanded}
                   aria-label={
                     tagsExpanded
-                      ? "Show fewer technologies"
+                      ? 'Show fewer technologies'
                       : `Show ${hiddenCount} more technologies`
                   }
                   className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
@@ -184,5 +184,5 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
       </div>
     </article>
-  );
+  )
 }

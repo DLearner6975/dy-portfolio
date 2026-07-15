@@ -1,25 +1,25 @@
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils'
 
 interface SectionHeaderProps {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-  className?: string;
+  eyebrow?: string
+  title: string
+  description?: string
+  align?: 'left' | 'center'
+  className?: string
 }
 
 export function SectionHeader({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = 'center',
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "mb-12 md:mb-16",
-        align === "center" && "mx-auto max-w-2xl text-center",
+        'mb-12 md:mb-16',
+        align === 'center' && 'mx-auto max-w-2xl text-center',
         className,
       )}
     >
@@ -37,5 +37,5 @@ export function SectionHeader({
         </p>
       )}
     </div>
-  );
+  )
 }

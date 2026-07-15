@@ -1,42 +1,41 @@
-import { Link, useLocation } from "@tanstack/react-router";
-import { Code2, Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
-import { ThemeToggle } from "@/components/theme-toggle";
-
+import { Link, useLocation } from '@tanstack/react-router'
+import { Code2, Menu, X } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { cn } from '@/lib/utils'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 const navLinks = [
-  { label: "Projects", to: "/#projects" },
-  { label: "Skills", to: "/#skills" },
-  { label: "About", to: "/#about" },
-  { label: "Resume", to: "/resume" },
-  { label: "Contact", to: "/contact" },
-];
+  { label: 'Projects', to: '/#projects' },
+  { label: 'Skills', to: '/#skills' },
+  { label: 'About', to: '/#about' },
+  { label: 'Resume', to: '/resume' },
+  { label: 'Contact', to: '/contact' },
+]
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+      setScrolled(window.scrollY > 20)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
+    setIsOpen(false)
+  }, [location.pathname])
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border"
-          : "bg-transparent",
+          ? 'bg-background/80 backdrop-blur-xl border-b border-border'
+          : 'bg-transparent',
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -77,19 +76,18 @@ export function Navbar() {
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </nav>
 
-
       {/* Mobile nav */}
       <div
         className={cn(
-          "overflow-hidden border-b border-border bg-background/95 backdrop-blur-xl transition-all duration-300 md:hidden",
-          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
+          'overflow-hidden border-b border-border bg-background/95 backdrop-blur-xl transition-all duration-300 md:hidden',
+          isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0',
         )}
       >
         <div className="flex flex-col gap-2 px-6 py-4">
@@ -111,5 +109,5 @@ export function Navbar() {
         </div>
       </div>
     </header>
-  );
+  )
 }

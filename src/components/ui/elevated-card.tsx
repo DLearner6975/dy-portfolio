@@ -1,15 +1,15 @@
-import * as React from "react";
-import { cn } from "@/lib/utils";
+import * as React from 'react'
+import { cn } from '@/lib/utils'
 
 type ElevatedCardOwnProps = {
-  as?: "div" | "article" | "section" | "button" | "a";
-  className?: string;
-  children: React.ReactNode;
-};
+  as?: 'div' | 'article' | 'section' | 'button' | 'a'
+  className?: string
+  children: React.ReactNode
+}
 
 type ElevatedCardProps = ElevatedCardOwnProps &
   Omit<React.HTMLAttributes<HTMLElement>, keyof ElevatedCardOwnProps> &
-  Record<string, unknown>;
+  Record<string, unknown>
 
 /**
  * Shared "elevated" card visual treatment used across the site:
@@ -20,17 +20,17 @@ type ElevatedCardProps = ElevatedCardOwnProps &
  * so `children` naturally paint on top without needing z-index.
  */
 export function ElevatedCard({
-  as: Tag = "div",
+  as: Tag = 'div',
   className,
   children,
   ...rest
 }: ElevatedCardProps) {
-  const Comp = Tag as React.ElementType;
+  const Comp = Tag as React.ElementType
   return (
     <Comp
       {...rest}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-elevated hover:shadow-[0_24px_60px_-16px_var(--glow)]",
+        'group relative overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-surface-elevated hover:shadow-[0_24px_60px_-16px_var(--glow)]',
         className,
       )}
     >
@@ -44,5 +44,5 @@ export function ElevatedCard({
       />
       {children}
     </Comp>
-  );
+  )
 }

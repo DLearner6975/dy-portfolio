@@ -1,6 +1,6 @@
-import { SectionHeader } from "@/components/ui/section-header";
-import { ElevatedCard } from "@/components/ui/elevated-card";
-import { skillCategories } from "@/lib/data";
+import { SectionHeader } from '@/components/ui/section-header'
+import { ElevatedCard } from '@/components/ui/elevated-card'
+import { skillCategories } from '@/lib/data'
 
 export function Skills() {
   return (
@@ -37,6 +37,5 @@ export function Skills() {
         </div>
       </div>
     </section>
-  );
+  )
 }
-

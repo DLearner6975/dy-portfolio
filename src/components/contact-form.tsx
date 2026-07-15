@@ -1,44 +1,44 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Loader2, Send, CheckCircle2 } from "lucide-react";
-import { sendContactEmail } from "@/lib/contact.functions";
-import { useServerFn } from "@tanstack/react-start";
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { Loader2, Send, CheckCircle2 } from 'lucide-react'
+import { sendContactEmail } from '@/lib/contact.functions'
+import { useServerFn } from '@tanstack/react-start'
 
 const contactSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, { message: "Name must be at least 2 characters" })
-    .max(100, { message: "Name must be less than 100 characters" }),
+    .min(2, { message: 'Name must be at least 2 characters' })
+    .max(100, { message: 'Name must be less than 100 characters' }),
   email: z
     .string()
     .trim()
-    .email({ message: "Please enter a valid email address" })
-    .max(255, { message: "Email must be less than 255 characters" }),
+    .email({ message: 'Please enter a valid email address' })
+    .max(255, { message: 'Email must be less than 255 characters' }),
   subject: z
     .string()
     .trim()
-    .min(3, { message: "Subject must be at least 3 characters" })
-    .max(200, { message: "Subject must be less than 200 characters" }),
+    .min(3, { message: 'Subject must be at least 3 characters' })
+    .max(200, { message: 'Subject must be less than 200 characters' }),
   message: z
     .string()
     .trim()
-    .min(10, { message: "Message must be at least 10 characters" })
-    .max(2000, { message: "Message must be less than 2000 characters" }),
-});
+    .min(10, { message: 'Message must be at least 10 characters' })
+    .max(2000, { message: 'Message must be less than 2000 characters' }),
+})
 
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormData = z.infer<typeof contactSchema>
 
 export function ContactForm() {
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
-  const sendEmail = useServerFn(sendContactEmail);
+  const [isSuccess, setIsSuccess] = useState(false)
+  const [serverError, setServerError] = useState<string | null>(null)
+  const sendEmail = useServerFn(sendContactEmail)
 
   const {
     register,
@@ -47,28 +47,28 @@ export function ContactForm() {
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
-  });
+  })
 
   const onSubmit = async (data: ContactFormData) => {
-    setServerError(null);
+    setServerError(null)
     try {
-      const result = await sendEmail({ data });
+      const result = await sendEmail({ data })
       if (result.success) {
-        setIsSuccess(true);
-        reset();
+        setIsSuccess(true)
+        reset()
       } else {
         setServerError(
-          result.error || "Something went wrong. Please try again.",
-        );
+          result.error || 'Something went wrong. Please try again.',
+        )
       }
     } catch (error) {
       setServerError(
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please try again.",
-      );
+          : 'Something went wrong. Please try again.',
+      )
     }
-  };
+  }
 
   if (isSuccess) {
     return (
@@ -87,7 +87,7 @@ export function ContactForm() {
           Send Another Message
         </Button>
       </div>
-    );
+    )
   }
 
   return (
@@ -103,7 +103,7 @@ export function ContactForm() {
           <Input
             id="name"
             placeholder="Your name"
-            {...register("name")}
+            {...register('name')}
             className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
           />
           {errors.name && (
@@ -119,7 +119,7 @@ export function ContactForm() {
             id="email"
             type="email"
             placeholder="you@example.com"
-            {...register("email")}
+            {...register('email')}
             className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
           />
           {errors.email && (
@@ -135,7 +135,7 @@ export function ContactForm() {
         <Input
           id="subject"
           placeholder="What's this about?"
-          {...register("subject")}
+          {...register('subject')}
           className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
         />
         {errors.subject && (
@@ -151,7 +151,7 @@ export function ContactForm() {
           id="message"
           rows={6}
           placeholder="Tell me about your project, opportunity, or question..."
-          {...register("message")}
+          {...register('message')}
           className="resize-none rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
         />
         {errors.message && (
@@ -183,5 +183,5 @@ export function ContactForm() {
         )}
       </Button>
     </form>
-  );
+  )
 }

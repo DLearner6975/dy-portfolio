@@ -1,52 +1,52 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ContactForm } from "@/components/contact-form";
-import { SectionHeader } from "@/components/ui/section-header";
-import { ElevatedCard } from "@/components/ui/elevated-card";
-import { Mail, MapPin, Clock } from "lucide-react";
+import { createFileRoute } from '@tanstack/react-router'
+import { ContactForm } from '@/components/contact-form'
+import { SectionHeader } from '@/components/ui/section-header'
+import { ElevatedCard } from '@/components/ui/elevated-card'
+import { Mail, MapPin, Clock } from 'lucide-react'
 
-export const Route = createFileRoute("/contact")({
+export const Route = createFileRoute('/contact')({
   head: () => ({
     meta: [
-      { title: "Contact | Doran Yilla" },
+      { title: 'Contact | Doran Yilla' },
       {
-        name: "description",
+        name: 'description',
         content:
-          "Get in touch with Doran Yilla for opportunities, collaborations, or questions.",
+          'Get in touch with Doran Yilla for opportunities, collaborations, or questions.',
       },
       {
-        property: "og:title",
-        content: "Contact | Doran Yilla",
+        property: 'og:title',
+        content: 'Contact | Doran Yilla',
       },
       {
-        property: "og:description",
+        property: 'og:description',
         content:
-          "Get in touch with Doran Yilla for opportunities, collaborations, or questions.",
+          'Get in touch with Doran Yilla for opportunities, collaborations, or questions.',
       },
     ],
   }),
   component: ContactPage,
-});
+})
 
 const contactInfo = [
   {
     icon: Mail,
-    label: "Email",
-    value: "contact@doranyilla.com",
-    href: "mailto:contact@doranyilla.com",
+    label: 'Email',
+    value: 'contact@doranyilla.com',
+    href: 'mailto:contact@doranyilla.com',
   },
   {
     icon: MapPin,
-    label: "Location",
-    value: "Remote / Open to relocation",
+    label: 'Location',
+    value: 'Remote / Open to relocation',
     href: undefined,
   },
   {
     icon: Clock,
-    label: "Response Time",
-    value: "Within 24-48 hours",
+    label: 'Response Time',
+    value: 'Within 24-48 hours',
     href: undefined,
   },
-];
+]
 
 function ContactPage() {
   return (
@@ -65,7 +65,7 @@ function ContactPage() {
           <div className="lg:col-span-1">
             <div className="sticky top-32 space-y-6">
               {contactInfo.map((item, index) => {
-                const Icon = item.icon;
+                const Icon = item.icon
                 const card = (
                   <ElevatedCard
                     className="animate-fade-in-up flex items-start gap-4 p-5"
@@ -83,7 +83,7 @@ function ContactPage() {
                       </p>
                     </div>
                   </ElevatedCard>
-                );
+                )
 
                 return item.href ? (
                   <a key={item.label} href={item.href} className="block">
@@ -91,7 +91,7 @@ function ContactPage() {
                   </a>
                 ) : (
                   <div key={item.label}>{card}</div>
-                );
+                )
               })}
             </div>
           </div>
@@ -102,5 +102,5 @@ function ContactPage() {
         </div>
       </div>
     </main>
-  );
+  )
 }
