@@ -1,5 +1,6 @@
-import viberHotspotImage from '@/assets/viber-hotspot.jpg'
-import pickachuFriendsImage from '@/assets/pickachu-friends.jpg'
+import viberHotspotImage from '@/assets/viber-hotspot.webp'
+import pikachuFriendsImage from '@/assets/pikachu-and-friends.webp'
+import myPortfolioImage from '@/assets/my-portfolio.webp'
 
 export interface Project {
   id: string
@@ -26,10 +27,8 @@ export const projects: Project[] = [
     description:
       'A high-performance, full-stack social activity platform designed for local event discovery and community engagement. Built with ASP.NET Core 9 and React 19, the application leverages SignalR for real-time interaction and a Clean Architecture approach to ensure a scalable, maintainable codebase.',
     links: {
-      // TODO: replace with your live demo URL
-      demo: 'https://doran-yilla.netlify.app',
-      // TODO: replace with your GitHub repo URL
-      repo: 'https://github.com/',
+      demo: 'https://viber-hotspot.azurewebsites.net/',
+      repo: 'https://github.com/DLearner6975/viber-hotspot',
     },
     tags: [
       'React',
@@ -54,16 +53,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'pickachu-and-friends',
-    title: 'Pickachu and Friends',
-    image: pickachuFriendsImage,
+    id: 'pikachu-and-friends',
+    title: 'Pikachu and Friends',
+    image: pikachuFriendsImage,
     description:
       "A scalable data orchestration layer on top of the PokeAPI, transforming a UI project into a masterclass in state management. By implementing normalization, caching, and a reducer-driven store, I created a high-performance architecture that handles complex data with ease. Inspired by my kids' passion for Pokémon.",
     links: {
-      // TODO: replace with your live demo URL
-      demo: 'https://doran-yilla.netlify.app',
-      // TODO: replace with your GitHub repo URL
-      repo: 'https://github.com/',
+      demo: 'https://pokemon-app-nine-amber.vercel.app/',
+
+      repo: 'https://github.com/DLearner6975/pokemon-app',
     },
     tags: [
       'Next.js',
@@ -73,6 +71,31 @@ export const projects: Project[] = [
       'ShadCN',
       'Axios',
       'PokeAPI',
+    ],
+  },
+  {
+    id: 'my-portfolio',
+    title: 'My Portfolio',
+    image: myPortfolioImage,
+    description:
+      'A portfolio website built with Next.js, React, TypeScript, Tailwind CSS, ShadCN, and Axios. It showcases my projects and skills.',
+    links: {
+      demo: 'https://doran-yilla.netlify.app',
+      repo: 'https://github.com/DLearner6975/dy-portfolio',
+    },
+    tags: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'ShadCN UI',
+      'TanStack Query',
+      'TanStack Router',
+      'TanStack Form',
+      'TanStack Table',
+      'TanStack Pagination',
+      'TanStack Sorting',
+      'TanStack Filter',
+      'TanStack Pagination',
     ],
   },
 ]
