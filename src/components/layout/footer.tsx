@@ -1,10 +1,10 @@
 import { Code2, Github, Linkedin, Mail } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
+import { profile } from '@/lib/profile'
 
 const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com', icon: Github },
-  { label: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin },
-  { label: 'Email', href: '/contact', icon: Mail },
+  { label: 'GitHub', href: profile.github, icon: Github },
+  { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
 ]
 
 export function Footer() {
@@ -28,21 +28,21 @@ export function Footer() {
           <div className="flex items-center gap-4">
             {socialLinks.map((link) => {
               const Icon = link.icon
-              const isExternal = link.href.startsWith('http')
-              const props = isExternal
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {}
-
               return (
-                <Link
+                <a
                   key={link.label}
-                  to={link.href}
-                  {...props}
+                  href={link.href}
+                  target={link.href.startsWith('http') ? '_blank' : undefined}
+                  rel={
+                    link.href.startsWith('http')
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
                   className="rounded-full bg-muted p-2.5 text-muted-foreground transition-all hover:bg-primary hover:text-primary-foreground"
                   aria-label={link.label}
                 >
                   <Icon className="h-4 w-4" />
-                </Link>
+                </a>
               )
             })}
           </div>

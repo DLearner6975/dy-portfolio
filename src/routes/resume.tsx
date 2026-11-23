@@ -19,6 +19,12 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { techLinks } from '@/lib/tech-links'
+import { profile } from '@/lib/profile'
+import {
+  achievements,
+  experience as timeline,
+  resumeStack,
+} from '@/lib/data'
 import { ElevatedCard } from '@/components/ui/elevated-card'
 
 export const Route = createFileRoute('/resume')({
@@ -28,13 +34,13 @@ export const Route = createFileRoute('/resume')({
       {
         name: 'description',
         content:
-          'Doran Yilla — Full Stack Software Engineer with 13+ years building cloud-native apps in React, Next.js, Node.js and .NET on AWS and Azure.',
+          'Doran Yilla — full-stack software engineer with 10+ years building production web applications in React, Next.js, Node.js, and .NET on AWS and Azure.',
       },
       { property: 'og:title', content: 'Resume — Doran Yilla' },
       {
         property: 'og:description',
         content:
-          'Full Stack Engineer • 13+ years • React, Next.js, Node, .NET • AWS + Azure • AI-assisted development.',
+          'Full-stack engineer · 10+ years · React, Next.js, Node.js, .NET · AWS and Azure · AI-assisted development.',
       },
       { property: 'og:type', content: 'profile' },
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -46,103 +52,23 @@ export const Route = createFileRoute('/resume')({
 // ---------- data ----------
 
 const stats = [
-  { value: 13, suffix: '+', label: 'Years Experience' },
+  { value: 10, suffix: '+', label: 'Years Experience' },
   { value: 4, suffix: '', label: 'Companies' },
   { value: 20, suffix: '+', label: 'Technologies' },
   { value: 2, suffix: '', label: 'Clouds — AWS + Azure' },
 ]
 
-type StackGroup = {
-  title: string
-  icon: React.ElementType
-  description: string
-  items: string[]
-}
+const stackIcons = {
+  Frontend: Layout,
+  Backend: Server,
+  Cloud: Cloud,
+  Database: Database,
+} as const
 
-const stack: StackGroup[] = [
-  {
-    title: 'Frontend',
-    icon: Layout,
-    description: 'Interfaces, design systems & state management',
-    items: [
-      'React',
-      'Next.js',
-      'TypeScript',
-      'JavaScript',
-      'Tailwind CSS',
-      'Material UI',
-      'TanStack Query',
-      'Redux',
-    ],
-  },
-  {
-    title: 'Backend',
-    icon: Server,
-    description: 'APIs, services & business logic',
-    items: ['Node.js', 'Express', '.NET', 'C#', 'GraphQL', 'REST'],
-  },
-  {
-    title: 'Cloud',
-    icon: Cloud,
-    description: 'Infrastructure, platforms & DevOps',
-    items: ['AWS', 'Azure', 'Docker', 'CI/CD', 'GitHub Actions'],
-  },
-  {
-    title: 'Database',
-    icon: Database,
-    description: 'Relational data modeling & storage',
-    items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Oracle'],
-  },
-]
-
-const timeline = [
-  {
-    period: '2023 — 2026',
-    company: 'Dynamo Technologies',
-    role: 'Senior Consultant — Full Stack Engineer',
-    tags: ['React', 'Next.js', 'Azure', 'Node.js', 'GraphQL'],
-    bullets: [
-      'Built cloud-native architecture on Azure App Service + Functions',
-      'Designed GraphQL & REST APIs secured by Microsoft Entra ID',
-      'TanStack Query for state; PWAs with offline caching',
-      'AI-assisted development with Copilot & Cursor',
-    ],
-  },
-  {
-    period: '2020 — 2023',
-    company: 'On3',
-    role: 'Software Engineer — Frontend Focused',
-    tags: ['React', 'Next.js', 'AWS', 'Lambda', 'S3', 'CloudFront'],
-    bullets: [
-      'SSR + SSG with Next.js behind CloudFront for global low-latency delivery',
-      'Serverless media pipelines using Lambda + S3 event triggers',
-      'Shipped React Native apps to App Store & Google Play',
-      'Performance optimization at scale for high-traffic spikes',
-    ],
-  },
-  {
-    period: '2015 — 2020',
-    company: 'Eduphoria',
-    role: 'Software Engineer — Full Stack',
-    tags: ['React', '.NET Core', 'AWS', 'Aurora', 'DynamoDB', 'ECS'],
-    bullets: [
-      'Full-stack React + .NET Core + Web API solutions',
-      'Containerized modernization on AWS ECS',
-      'Dual-database strategy: Aurora + DynamoDB for query efficiency',
-    ],
-  },
-  {
-    period: '2013 — 2015',
-    company: 'City of Houston',
-    role: 'Application Developer',
-    tags: ['ASP.NET', 'MVC', 'SQL Server', 'Oracle', 'Entity Framework'],
-    bullets: [
-      'Modernized legacy ASP.NET Web apps to ASP.NET MVC + Kendo UI',
-      'T-SQL, stored procedures, and Entity Framework CRUD',
-      'Automated web testing with NUnit and WatiN',
-    ],
-  },
-]
+const stack = resumeStack.map((group) => ({
+  ...group,
+  icon: stackIcons[group.title as keyof typeof stackIcons],
+}))
 
 const techFrequency = (() => {
   const counts: Record<string, number> = {}
@@ -153,15 +79,6 @@ const techFrequency = (() => {
   }
   return counts
 })()
-
-const achievements = [
-  'Built cloud-native architectures on Azure App Service and Functions',
-  'Developed scalable React and Next.js platforms serving high traffic',
-  'Improved performance with SSR, CloudFront and CDN strategies',
-  'Designed REST and GraphQL APIs with enterprise-grade auth',
-  'Led modernization of legacy applications into cloud-native systems',
-  'Accelerated delivery using AI tools like Cursor and GitHub Copilot',
-]
 
 const education = [
   {
@@ -261,25 +178,6 @@ function TechBadge({
   )
 }
 
-function FrequencyDots({ count, max }: { count: number; max: number }) {
-  return (
-    <span
-      className="inline-flex items-center gap-0.5"
-      aria-label={`Used in ${count} role${count === 1 ? '' : 's'}`}
-    >
-      {Array.from({ length: max }).map((_, i) => (
-        <span
-          key={i}
-          className={cn(
-            'h-1 w-1 rounded-full',
-            i < count ? 'bg-primary' : 'bg-border',
-          )}
-        />
-      ))}
-    </span>
-  )
-}
-
 function TechStackSection({
   techFilter,
   setTechFilter,
@@ -291,10 +189,6 @@ function TechStackSection({
 }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string | 'all'>('all')
-  const maxFreq = useMemo(
-    () => Math.max(...Object.values(techFrequency), 1),
-    [],
-  )
 
   const filteredStack = useMemo(() => {
     return stack
@@ -548,7 +442,7 @@ function ResumePage() {
           <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 backdrop-blur-sm">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium text-foreground">
-              Full Stack · Cloud · AI-assisted
+              Full stack · Cloud · AI-assisted delivery
             </span>
           </div>
 
@@ -560,13 +454,14 @@ function ResumePage() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl animate-fade-in-up delay-300 text-balance text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Building scalable cloud-native applications with React, Next.js,
-            Node.js, .NET and AI.
+            Production web applications with React, Next.js, Node.js, and .NET
+            on AWS and Azure. AI coding tools speed the work. They are not the
+            product.
           </p>
 
           <div className="mt-6 flex animate-fade-in-up delay-300 flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
             <span className="rounded-full border border-border bg-surface px-3 py-1">
-              13+ Years Experience
+              10+ Years Experience
             </span>
             <span className="rounded-full border border-border bg-surface px-3 py-1">
               AWS · Azure
@@ -587,7 +482,7 @@ function ResumePage() {
               Download Resume
             </a>
             <a
-              href="https://www.linkedin.com/"
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3.5 text-base font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-surface-elevated"
@@ -595,7 +490,7 @@ function ResumePage() {
               <Linkedin className="h-4 w-4" /> LinkedIn
             </a>
             <a
-              href="https://github.com/"
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3.5 text-base font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-surface-elevated"
@@ -641,18 +536,19 @@ function ResumePage() {
             <div className="h-px flex-1 bg-border" />
           </div>
           <p className="text-2xl font-medium leading-relaxed text-foreground md:text-3xl">
-            I build modern web applications from frontend to cloud
-            infrastructure.
+            I build production web applications from the interface through the
+            API, the database, and the host.
           </p>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Over the last 13 years I've designed systems using React, Next.js,
-              Node.js and .NET while helping teams deliver scalable software on
-              AWS and Azure.
+              Over the last 10 years I have delivered React, Next.js, Node.js,
+              and .NET systems for enterprise and public-sector clients,
+              including the U.S. Geological Survey, on AWS and Azure.
             </p>
             <p>
-              Recently I've focused heavily on AI-assisted development,
-              performance optimization and cloud-native architecture.
+              Cursor and GitHub Copilot are how I speed implementation and
+              review. Application-level AI on this site is a separate,
+              labeled portfolio project.
             </p>
           </div>
         </div>
@@ -763,7 +659,7 @@ function ResumePage() {
             </Link>
           </div>
           <p className="mt-8 inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <Cloud className="h-3.5 w-3.5" /> Last updated · July 2026
+            <Cloud className="h-3.5 w-3.5" /> Last updated · November 2026
           </p>
         </div>
       </section>

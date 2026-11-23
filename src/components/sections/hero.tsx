@@ -1,39 +1,58 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Sparkles } from 'lucide-react'
+import { heroContent, proofPoints } from '@/lib/data'
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
-      {/* Background effects */}
+    <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-primary/10 blur-[100px] animate-pulse-glow" />
       <div className="pointer-events-none absolute -right-40 bottom-20 h-80 w-80 rounded-full bg-primary/5 blur-[100px] animate-pulse-glow delay-500" />
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 backdrop-blur-sm">
           <Sparkles className="h-4 w-4 text-primary" />
           <span className="text-sm font-medium text-foreground">
-            Open to new opportunities
+            {heroContent.eyebrow}
           </span>
         </div>
 
-        <h1 className="mt-8 animate-fade-in-up delay-100 text-balance text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
-          Doran Yilla
+        <h1 className="mt-8 animate-fade-in-up delay-100 text-balance text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
+          {heroContent.name}
         </h1>
 
-        <h2 className="mt-2 animate-fade-in-up delay-200 text-balance text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl lg:text-7xl">
-          Software Engineer
+        <h2 className="mt-3 animate-fade-in-up delay-200 text-balance text-3xl font-bold tracking-tight text-primary sm:text-4xl md:text-5xl">
+          {heroContent.title}
         </h2>
 
-        <p className="mx-auto mt-6 max-w-2xl animate-fade-in-up delay-300 text-balance text-lg leading-relaxed text-muted-foreground md:text-xl">
-          Building scalable systems and elegant solutions across the stack.
-          Always learning, always adapting to new technologies and challenges.
+        <p className="mt-3 animate-fade-in-up delay-200 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+          {heroContent.subhead}
         </p>
+
+        <p className="mx-auto mt-6 max-w-3xl animate-fade-in-up delay-300 text-balance text-lg leading-relaxed text-muted-foreground">
+          {heroContent.introduction}
+        </p>
+
+        <dl className="mx-auto mt-10 grid max-w-3xl animate-fade-in-up delay-300 gap-4 text-left sm:grid-cols-3">
+          {proofPoints.map((point) => (
+            <div
+              key={point.value}
+              className="rounded-2xl border border-border bg-surface/80 p-4"
+            >
+              <dt className="text-base font-bold text-foreground">
+                {point.value}
+              </dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {point.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <div className="mt-10 flex animate-fade-in-up delay-400 flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
-            to="/#projects"
+            to="/work"
             className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_30px_-8px_var(--glow)]"
           >
             View My Work
@@ -45,13 +64,6 @@ export function Hero() {
           >
             Get In Touch
           </Link>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="h-10 w-6 rounded-full border-2 border-muted-foreground/30 p-1">
-          <div className="h-2 w-full rounded-full bg-primary/60" />
         </div>
       </div>
     </section>

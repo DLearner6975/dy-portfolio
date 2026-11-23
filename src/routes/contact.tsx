@@ -31,13 +31,13 @@ const contactInfo = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'contact@doranyilla.com',
-    href: 'mailto:contact@doranyilla.com',
+    value: 'doranyilla@gmail.com',
+    href: 'mailto:doranyilla@gmail.com',
   },
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Remote / Open to relocation',
+    value: 'Fulshear, TX / Open to relocation',
     href: undefined,
   },
   {

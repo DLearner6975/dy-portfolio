@@ -37,13 +37,14 @@ type ContactFormData = z.infer<typeof contactSchema>
 
 export function ContactForm() {
   const [isSuccess, setIsSuccess] = useState(false)
+  const [isSending, setIsSending] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
   const sendEmail = useServerFn(sendContactEmail)
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -51,15 +52,14 @@ export function ContactForm() {
 
   const onSubmit = async (data: ContactFormData) => {
     setServerError(null)
+    setIsSending(true)
     try {
       const result = await sendEmail({ data })
       if (result.success) {
         setIsSuccess(true)
         reset()
       } else {
-        setServerError(
-          result.error || 'Something went wrong. Please try again.',
-        )
+        setServerError(result.error)
       }
     } catch (error) {
       setServerError(
@@ -67,6 +67,8 @@ export function ContactForm() {
           ? error.message
           : 'Something went wrong. Please try again.',
       )
+    } finally {
+      setIsSending(false)
     }
   }
 
@@ -103,11 +105,15 @@ export function ContactForm() {
           <Input
             id="name"
             placeholder="Your name"
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? 'name-error' : undefined}
             {...register('name')}
             className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
           />
           {errors.name && (
-            <p className="text-sm text-destructive">{errors.name.message}</p>
+            <p id="name-error" role="alert" className="text-sm text-destructive">
+              {errors.name.message}
+            </p>
           )}
         </div>
 
@@ -119,11 +125,15 @@ export function ContactForm() {
             id="email"
             type="email"
             placeholder="you@example.com"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? 'email-error' : undefined}
             {...register('email')}
             className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
           />
           {errors.email && (
-            <p className="text-sm text-destructive">{errors.email.message}</p>
+            <p id="email-error" role="alert" className="text-sm text-destructive">
+              {errors.email.message}
+            </p>
           )}
         </div>
       </div>
@@ -135,11 +145,15 @@ export function ContactForm() {
         <Input
           id="subject"
           placeholder="What's this about?"
+          aria-invalid={errors.subject ? true : undefined}
+          aria-describedby={errors.subject ? 'subject-error' : undefined}
           {...register('subject')}
           className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
         />
         {errors.subject && (
-          <p className="text-sm text-destructive">{errors.subject.message}</p>
+          <p id="subject-error" role="alert" className="text-sm text-destructive">
+            {errors.subject.message}
+          </p>
         )}
       </div>
 
@@ -151,26 +165,33 @@ export function ContactForm() {
           id="message"
           rows={6}
           placeholder="Tell me about your project, opportunity, or question..."
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? 'message-error' : undefined}
           {...register('message')}
           className="resize-none rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
         />
         {errors.message && (
-          <p className="text-sm text-destructive">{errors.message.message}</p>
+          <p id="message-error" role="alert" className="text-sm text-destructive">
+            {errors.message.message}
+          </p>
         )}
       </div>
 
       {serverError && (
-        <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+        <div
+          role="alert"
+          className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive"
+        >
           {serverError}
         </div>
       )}
 
       <Button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSending}
         className="w-full rounded-full bg-primary py-6 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_30px_-8px_var(--glow)] disabled:opacity-70"
       >
-        {isSubmitting ? (
+        {isSending ? (
           <>
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
             Sending...

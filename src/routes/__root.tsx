@@ -83,22 +83,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
-          title: 'Doran Yilla | Software Engineer',
+          title: 'Doran Yilla | Full-Stack Software Engineer',
         },
         {
           name: 'description',
           content:
-            'Portfolio of Doran Yilla, a Software Engineer building scalable systems and elegant solutions across the stack.',
+            'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
         },
         { name: 'author', content: 'Doran Yilla' },
         {
           property: 'og:title',
-          content: 'Doran Yilla | Software Engineer',
+          content: 'Doran Yilla | Full-Stack Software Engineer',
         },
         {
           property: 'og:description',
           content:
-            'Portfolio of Doran Yilla, a Software Engineer building scalable systems and elegant solutions across the stack.',
+            'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
         },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
@@ -128,18 +128,19 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen antialiased">
         {children}
-        <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
-          plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            // TanStackQueryDevtools,
-          ]}
-        />
+        {import.meta.env.DEV ? (
+          <TanStackDevtools
+            config={{
+              position: 'bottom-right',
+            }}
+            plugins={[
+              {
+                name: 'Tanstack Router',
+                render: <TanStackRouterDevtoolsPanel />,
+              },
+            ]}
+          />
+        ) : null}
         <Scripts />
       </body>
     </html>

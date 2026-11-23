@@ -6,6 +6,16 @@ import { About } from '@/components/sections/about'
 import { Cta } from '@/components/sections/cta'
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { title: 'Doran Yilla | Full-Stack Software Engineer' },
+      {
+        name: 'description',
+        content:
+          'Full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
+      },
+    ],
+  }),
   component: Index,
 })
 
