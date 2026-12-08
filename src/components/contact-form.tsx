@@ -1,14 +1,13 @@
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { revalidateLogic, useForm } from '@tanstack/react-form'
+import { useServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
+import { CheckCircle2, Loader2, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
-import { Loader2, Send, CheckCircle2 } from 'lucide-react'
+import { Textarea } from '@/components/ui/textarea'
 import { sendContactEmail } from '@/lib/contact.functions'
-import { useServerFn } from '@tanstack/react-start'
 
 const contactSchema = z.object({
   name: z
@@ -33,44 +32,53 @@ const contactSchema = z.object({
     .max(2000, { message: 'Message must be less than 2000 characters' }),
 })
 
-type ContactFormData = z.infer<typeof contactSchema>
+const fieldClassName =
+  'rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary'
+
+function firstErrorMessage(errors: ReadonlyArray<unknown>) {
+  const error = errors[0]
+  if (!error || typeof error !== 'object' || !('message' in error)) {
+    return undefined
+  }
+  return typeof error.message === 'string' ? error.message : undefined
+}
 
 export function ContactForm() {
   const [isSuccess, setIsSuccess] = useState(false)
-  const [isSending, setIsSending] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
   const sendEmail = useServerFn(sendContactEmail)
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-  })
-
-  const onSubmit = async (data: ContactFormData) => {
-    setServerError(null)
-    setIsSending(true)
-    try {
-      const result = await sendEmail({ data })
-      if (result.success) {
-        setIsSuccess(true)
-        reset()
-      } else {
-        setServerError(result.error)
+  const form = useForm({
+    defaultValues: {
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    },
+    validationLogic: revalidateLogic(),
+    validators: {
+      onDynamic: contactSchema,
+    },
+    onSubmit: async ({ value, formApi }) => {
+      setServerError(null)
+      try {
+        const data = contactSchema.parse(value)
+        const result = await sendEmail({ data })
+        if (result.success) {
+          setIsSuccess(true)
+          formApi.reset()
+        } else {
+          setServerError(result.error)
+        }
+      } catch (error) {
+        setServerError(
+          error instanceof Error
+            ? error.message
+            : 'Something went wrong. Please try again.',
+        )
       }
-    } catch (error) {
-      setServerError(
-        error instanceof Error
-          ? error.message
-          : 'Something went wrong. Please try again.',
-      )
-    } finally {
-      setIsSending(false)
-    }
-  }
+    },
+  })
 
   if (isSuccess) {
     return (
@@ -94,88 +102,149 @@ export function ContactForm() {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        void form.handleSubmit()
+      }}
       className="animate-fade-in-up space-y-6 rounded-2xl border border-border bg-surface p-6 md:p-10"
     >
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="name" className="text-foreground">
-            Name
-          </Label>
-          <Input
-            id="name"
-            placeholder="Your name"
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? 'name-error' : undefined}
-            {...register('name')}
-            className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
-          />
-          {errors.name && (
-            <p id="name-error" role="alert" className="text-sm text-destructive">
-              {errors.name.message}
-            </p>
-          )}
-        </div>
+        <form.Field name="name">
+          {(field) => {
+            const error = firstErrorMessage(field.state.meta.errors)
+            return (
+              <div className="space-y-2">
+                <Label htmlFor={field.name} className="text-foreground">
+                  Name
+                </Label>
+                <Input
+                  id={field.name}
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  placeholder="Your name"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? 'name-error' : undefined}
+                  className={fieldClassName}
+                />
+                {error && (
+                  <p
+                    id="name-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
+                    {error}
+                  </p>
+                )}
+              </div>
+            )
+          }}
+        </form.Field>
 
-        <div className="space-y-2">
-          <Label htmlFor="email" className="text-foreground">
-            Email
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="you@example.com"
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={errors.email ? 'email-error' : undefined}
-            {...register('email')}
-            className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
-          />
-          {errors.email && (
-            <p id="email-error" role="alert" className="text-sm text-destructive">
-              {errors.email.message}
-            </p>
-          )}
-        </div>
+        <form.Field name="email">
+          {(field) => {
+            const error = firstErrorMessage(field.state.meta.errors)
+            return (
+              <div className="space-y-2">
+                <Label htmlFor={field.name} className="text-foreground">
+                  Email
+                </Label>
+                <Input
+                  id={field.name}
+                  name={field.name}
+                  type="email"
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  placeholder="you@example.com"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? 'email-error' : undefined}
+                  className={fieldClassName}
+                />
+                {error && (
+                  <p
+                    id="email-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
+                    {error}
+                  </p>
+                )}
+              </div>
+            )
+          }}
+        </form.Field>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="subject" className="text-foreground">
-          Subject
-        </Label>
-        <Input
-          id="subject"
-          placeholder="What's this about?"
-          aria-invalid={errors.subject ? true : undefined}
-          aria-describedby={errors.subject ? 'subject-error' : undefined}
-          {...register('subject')}
-          className="rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
-        />
-        {errors.subject && (
-          <p id="subject-error" role="alert" className="text-sm text-destructive">
-            {errors.subject.message}
-          </p>
-        )}
-      </div>
+      <form.Field name="subject">
+        {(field) => {
+          const error = firstErrorMessage(field.state.meta.errors)
+          return (
+            <div className="space-y-2">
+              <Label htmlFor={field.name} className="text-foreground">
+                Subject
+              </Label>
+              <Input
+                id={field.name}
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(event) => field.handleChange(event.target.value)}
+                placeholder="What's this about?"
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'subject-error' : undefined}
+                className={fieldClassName}
+              />
+              {error && (
+                <p
+                  id="subject-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {error}
+                </p>
+              )}
+            </div>
+          )
+        }}
+      </form.Field>
 
-      <div className="space-y-2">
-        <Label htmlFor="message" className="text-foreground">
-          Message
-        </Label>
-        <Textarea
-          id="message"
-          rows={6}
-          placeholder="Tell me about your project, opportunity, or question..."
-          aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? 'message-error' : undefined}
-          {...register('message')}
-          className="resize-none rounded-xl border-border bg-background/50 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-primary"
-        />
-        {errors.message && (
-          <p id="message-error" role="alert" className="text-sm text-destructive">
-            {errors.message.message}
-          </p>
-        )}
-      </div>
+      <form.Field name="message">
+        {(field) => {
+          const error = firstErrorMessage(field.state.meta.errors)
+          return (
+            <div className="space-y-2">
+              <Label htmlFor={field.name} className="text-foreground">
+                Message
+              </Label>
+              <Textarea
+                id={field.name}
+                name={field.name}
+                rows={6}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(event) => field.handleChange(event.target.value)}
+                placeholder="Tell me about your project, opportunity, or question..."
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'message-error' : undefined}
+                className={`resize-none ${fieldClassName}`}
+              />
+              {error && (
+                <p
+                  id="message-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {error}
+                </p>
+              )}
+            </div>
+          )
+        }}
+      </form.Field>
 
       {serverError && (
         <div
@@ -186,23 +255,27 @@ export function ContactForm() {
         </div>
       )}
 
-      <Button
-        type="submit"
-        disabled={isSending}
-        className="w-full rounded-full bg-primary py-6 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_30px_-8px_var(--glow)] disabled:opacity-70"
-      >
-        {isSending ? (
-          <>
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-            Sending...
-          </>
-        ) : (
-          <>
-            <Send className="mr-2 h-5 w-5" />
-            Send Message
-          </>
+      <form.Subscribe selector={(state) => state.isSubmitting}>
+        {(isSubmitting) => (
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full rounded-full bg-primary py-6 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_30px_-8px_var(--glow)] disabled:opacity-70"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                Sending...
+              </>
+            ) : (
+              <>
+                <Send className="mr-2 h-5 w-5" />
+                Send Message
+              </>
+            )}
+          </Button>
         )}
-      </Button>
+      </form.Subscribe>
     </form>
   )
 }

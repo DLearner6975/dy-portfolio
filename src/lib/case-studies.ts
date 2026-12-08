@@ -25,73 +25,73 @@ export interface CaseStudy {
 }
 
 export const caseStudies: CaseStudy[] = [
-  {
-    slug: 'federal-client-delivery',
-    title: 'Government client delivery',
-    eyebrow: 'Professional experience · Dynamo Technologies',
-    period: 'Nov 2023 — Mar 2026',
-    role: 'Software Engineer / Consultant',
-    summary:
-      'User-facing features for government clients, including the U.S. Geological Survey, across React, Next.js, Node.js services, and Azure-hosted data.',
-    featured: true,
-    evidence: 'Professional experience',
-    tags: [
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Node.js',
-      'Azure',
-      'REST',
-      'TanStack Query',
-      'Vitest',
-      'GitHub Actions',
-    ],
-    sections: [
-      {
-        title: 'Overview',
-        paragraphs: [
-          'At Dynamo Technologies I delivered production features for government clients. The public record names the U.S. Geological Survey. The work connected React and Next.js interfaces to Node.js services and data hosted on Azure.',
-          'This is client work. I am not publishing private repositories, schemas, or internal diagrams.',
-        ],
-      },
-      {
-        title: 'Role and contribution',
-        paragraphs: [
-          'I was a software engineer and consultant on the delivery team. I built user-facing features, REST APIs, data-access changes, automated tests, and production telemetry. I also used Cursor and GitHub Copilot while implementing that work.',
-        ],
-      },
-      {
-        title: 'Frontend',
-        paragraphs: [
-          'Interfaces were React and Next.js with TypeScript. TanStack Query handled server state. Server-side rendering and offline-first PWA behavior kept key workflows usable when connectivity was poor. A dashboard and critical report page improved from 4.2 seconds to 1.1 seconds.',
-        ],
-      },
-      {
-        title: 'Backend and API',
-        paragraphs: [
-          'Node.js services exposed REST APIs for the workflows I owned. I optimized data access on a key path from an average of 450 ms to 120 ms and added role-based access control. I am not describing unpublished endpoint contracts here.',
-        ],
-      },
-      {
-        title: 'Data',
-        paragraphs: [
-          'The application data for this work was hosted on Azure. The resume does not publish the schema, indexes, or query plans, so those details are not repeated as if they were public artifacts.',
-        ],
-      },
-      {
-        title: 'Delivery and operations',
-        paragraphs: [
-          'Vitest, GitHub Actions, and Azure DevOps raised automated test coverage from 35% to 82%. Azure Monitor and Application Insights provided logging, health telemetry, and a way to investigate production issues.',
-        ],
-      },
-      {
-        title: 'Results',
-        paragraphs: [
-          '15+ core user-facing features shipped for government clients. The measured changes above are the ones I am willing to put on a public page because they are already stated on my resume.',
-        ],
-      },
-    ],
-  },
+  // {
+  //   slug: 'federal-client-delivery',
+  //   title: 'Government client delivery',
+  //   eyebrow: 'Professional experience · Dynamo Technologies',
+  //   period: 'Nov 2023 — Mar 2026',
+  //   role: 'Software Engineer / Consultant',
+  //   summary:
+  //     'User-facing features for government clients, including the U.S. Geological Survey, across React, Next.js, Node.js services, and Azure-hosted data.',
+  //   featured: true,
+  //   evidence: 'Professional experience',
+  //   tags: [
+  //     'React',
+  //     'Next.js',
+  //     'TypeScript',
+  //     'Node.js',
+  //     'Azure',
+  //     'REST',
+  //     'TanStack Query',
+  //     'Vitest',
+  //     'GitHub Actions',
+  //   ],
+  //   sections: [
+  //     {
+  //       title: 'Overview',
+  //       paragraphs: [
+  //         'At Dynamo Technologies I delivered production features for government clients. The public record names the U.S. Geological Survey. The work connected React and Next.js interfaces to Node.js services and data hosted on Azure.',
+  //         'This is client work. I am not publishing private repositories, schemas, or internal diagrams.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'Role and contribution',
+  //       paragraphs: [
+  //         'I was a software engineer and consultant on the delivery team. I built user-facing features, REST APIs, data-access changes, automated tests, and production telemetry. I also used Cursor and GitHub Copilot while implementing that work.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'Frontend',
+  //       paragraphs: [
+  //         'Interfaces were React and Next.js with TypeScript. TanStack Query handled server state. Server-side rendering and offline-first PWA behavior kept key workflows usable when connectivity was poor. A dashboard and critical report page improved from 4.2 seconds to 1.1 seconds.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'Backend and API',
+  //       paragraphs: [
+  //         'Node.js services exposed REST APIs for the workflows I owned. I optimized data access on a key path from an average of 450 ms to 120 ms and added role-based access control. I am not describing unpublished endpoint contracts here.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'Data',
+  //       paragraphs: [
+  //         'The application data for this work was hosted on Azure. The resume does not publish the schema, indexes, or query plans, so those details are not repeated as if they were public artifacts.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'Delivery and operations',
+  //       paragraphs: [
+  //         'Vitest, GitHub Actions, and Azure DevOps raised automated test coverage from 35% to 82%. Azure Monitor and Application Insights provided logging, health telemetry, and a way to investigate production issues.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'Results',
+  //       paragraphs: [
+  //         '15+ core user-facing features shipped for government clients. The measured changes above are the ones I am willing to put on a public page because they are already stated on my resume.',
+  //       ],
+  //     },
+  //   ],
+  // },
   {
     slug: 'viber-hotspot',
     title: 'Viber Hotspot',
@@ -160,7 +160,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'A Next.js client over PokeAPI. It shows typed data shaping, caching, and a reducer-driven store. It is not a system I host end to end.',
     image: pikachuFriendsImage,
-    featured: false,
+    featured: true,
     evidence: 'Personal project',
     links: {
       demo: 'https://pokemon-app-nine-amber.vercel.app/',

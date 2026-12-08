@@ -37,7 +37,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Fulshear, TX / Open to relocation',
+    value: 'Fulshear, TX',
     href: undefined,
   },
   {
