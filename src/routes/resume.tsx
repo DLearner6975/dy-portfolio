@@ -20,11 +20,7 @@ import {
 import { cn } from '@/lib/utils'
 import { techLinks } from '@/lib/tech-links'
 import { profile } from '@/lib/profile'
-import {
-  achievements,
-  experience as timeline,
-  resumeStack,
-} from '@/lib/data'
+import { achievements, experience as timeline, resumeStack } from '@/lib/data'
 import { ElevatedCard } from '@/components/ui/elevated-card'
 
 export const Route = createFileRoute('/resume')({
@@ -375,6 +371,10 @@ function TechStackSection({
                 <div className="relative flex flex-wrap gap-2">
                   {group.items.map((t) => {
                     const freq = techFrequency[t] || 0
+                    console.log(
+                      '🚀 ~ TechStackSection ~ techFilter:',
+                      techFilter,
+                    )
                     return (
                       <div key={t} className="group/tech relative">
                         <TechBadge
@@ -547,8 +547,8 @@ function ResumePage() {
             </p>
             <p>
               Cursor and GitHub Copilot are how I speed implementation and
-              review. Application-level AI on this site is a separate,
-              labeled portfolio project.
+              review. Application-level AI on this site is a separate, labeled
+              portfolio project.
             </p>
           </div>
         </div>

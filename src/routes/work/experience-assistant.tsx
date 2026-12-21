@@ -127,22 +127,21 @@ function ExperienceAssistantPage() {
           Experience assistant
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          This demo answers from a fixed list of public resume facts. It
-          streams the reply, and a separate action asks the model for a
-          structured note through a tool call. Nothing is stored until you
-          confirm. There is no retrieval pipeline, vector database, or agent
-          workflow.
+          This demo answers from a fixed list of public resume facts. It streams
+          the reply, and a separate action asks the model for a structured note
+          through a tool call. Nothing is stored until you confirm. There is no
+          retrieval pipeline, vector database, or agent workflow.
         </p>
 
         <section className="mt-10 space-y-3 text-sm leading-relaxed text-muted-foreground">
           <h2 className="text-xl font-bold text-foreground">How it is built</h2>
           <p>
-            The page is React. “Answer” calls a server route that streams
-            tokens from the OpenAI chat API. “Draft a note” calls the same
-            route with tool calling forced to <code>proposeInterviewNote</code>
-            . The arguments are validated with Zod and held in server memory.
-            “Save note” is a second route that writes the note only when that
-            draft id still exists.
+            The page is React. “Answer” calls a server route that streams tokens
+            from the OpenAI chat API. “Draft a note” calls the same route with
+            tool calling forced to <code>proposeInterviewNote</code>. The
+            arguments are validated with Zod and held in server memory. “Save
+            note” is a second route that writes the note only when that draft id
+            still exists.
           </p>
         </section>
 
@@ -202,9 +201,7 @@ function ExperienceAssistantPage() {
 
         {draft && (
           <section className="mt-8 rounded-2xl border border-primary/30 bg-surface p-6">
-            <h2 className="text-lg font-bold text-foreground">
-              Proposed note
-            </h2>
+            <h2 className="text-lg font-bold text-foreground">Proposed note</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               This is not saved yet. Confirm to write it on the server.
             </p>
