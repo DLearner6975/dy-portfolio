@@ -371,10 +371,6 @@ function TechStackSection({
                 <div className="relative flex flex-wrap gap-2">
                   {group.items.map((t) => {
                     const freq = techFrequency[t] || 0
-                    console.log(
-                      '🚀 ~ TechStackSection ~ techFilter:',
-                      techFilter,
-                    )
                     return (
                       <div key={t} className="group/tech relative">
                         <TechBadge

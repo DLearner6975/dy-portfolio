@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -38,6 +38,24 @@ function ExperienceAssistantPage() {
   const [pending, setPending] = useState<'answer' | 'draft' | 'save' | null>(
     null,
   )
+
+  useEffect(() => {
+    let cancelled = false
+
+    void fetch('/api/notes')
+      .then(async (response) => {
+        if (!response.ok) return
+        const body = (await response.json()) as { notes?: SavedNote[] }
+        if (!cancelled && body.notes) setNotes(body.notes)
+      })
+      .catch(() => {
+        /* Saved notes stay empty if the list cannot be loaded. */
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const ask = async (mode: 'answer' | 'draft') => {
     setError(null)
@@ -247,8 +265,8 @@ function ExperienceAssistantPage() {
         <section className="mt-8">
           <h2 className="text-lg font-bold text-foreground">Saved notes</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Saved in this server process only. Restarting the app clears them.
-            Nothing is emailed.
+            Saved for this browser session on the server. Restarting the app
+            clears them. Nothing is emailed.
           </p>
           {notes.length === 0 ? (
             <p className="mt-3 text-sm text-muted-foreground">
