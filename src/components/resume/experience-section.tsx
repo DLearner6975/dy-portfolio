@@ -174,8 +174,8 @@ export function ExperienceSection({
                 {open ? (
                   <div className="border-t border-border px-4 pb-4 pt-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {job.tags.map((t) => (
-                        <TechBadge key={t} name={t} />
+                      {job.tags.map((t, ti) => (
+                        <TechBadge key={`${job.company}-${ti}-${t}`} name={t} />
                       ))}
                     </div>
                     <ul className="mt-3 space-y-1 text-sm leading-relaxed text-muted-foreground">
@@ -215,8 +215,8 @@ function DetailCard({ job }: { job: (typeof timeline)[number] }) {
         {job.role}
       </p>
       <div className="relative mt-3 flex flex-wrap gap-1.5">
-        {job.tags.map((t) => (
-          <TechBadge key={t} name={t} />
+        {job.tags.map((t, ti) => (
+          <TechBadge key={`${job.company}-${ti}-${t}`} name={t} />
         ))}
       </div>
       <ul className="relative mt-4 space-y-1 text-sm leading-relaxed text-muted-foreground">

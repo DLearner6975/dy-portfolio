@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { profile } from '@/lib/profile'
-import { achievements } from '@/lib/data'
+import { achievements, resumeStack } from '@/lib/data'
 import { ElevatedCard } from '@/components/ui/elevated-card'
 import { CountUp } from '@/components/resume/count-up'
 import { TechStackSection } from '@/components/resume/tech-stack-section'
@@ -41,7 +41,11 @@ export const Route = createFileRoute('/resume')({
 const stats = [
   { value: 10, suffix: '+', label: 'Years Experience' },
   { value: 4, suffix: '', label: 'Companies' },
-  { value: 20, suffix: '+', label: 'Technologies' },
+  {
+    value: resumeStack.flatMap((group) => group.items).length,
+    suffix: '',
+    label: 'Technologies',
+  },
   { value: 2, suffix: '', label: 'Clouds — AWS + Azure' },
 ]
 

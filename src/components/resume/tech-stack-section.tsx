@@ -5,6 +5,7 @@ import {
   Code2,
   Database,
   Filter,
+  FlaskConical,
   Layout,
   Search,
   Server,
@@ -19,6 +20,7 @@ const stackIcons = {
   Backend: Server,
   Cloud: Cloud,
   Database: Database,
+  'Testing & Tools': FlaskConical,
 } as const
 
 type StackTitle = keyof typeof stackIcons
@@ -199,12 +201,14 @@ export function TechStackSection({
             const Icon = group.icon
             const span = !isFilteredView
               ? group.title === 'Frontend'
-                ? 'lg:col-span-7 lg:row-span-2'
+                ? 'lg:col-span-7'
                 : group.title === 'Backend'
                   ? 'lg:col-span-5'
                   : group.title === 'Cloud'
-                    ? 'lg:col-span-5'
-                    : 'lg:col-span-12'
+                    ? 'lg:col-span-7'
+                    : group.title === 'Database'
+                      ? 'lg:col-span-5'
+                      : 'lg:col-span-12'
               : ''
             return (
               <div
