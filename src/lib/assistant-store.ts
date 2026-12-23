@@ -1,9 +1,6 @@
-import type { NoteProposal } from '@/lib/assistant-schema'
+import type { NoteProposal, SavedNote } from '@/lib/assistant-schema'
 
-export interface SavedNote extends NoteProposal {
-  id: string
-  savedAt: string
-}
+export type { SavedNote }
 
 interface PendingNote {
   id: string

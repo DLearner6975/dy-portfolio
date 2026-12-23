@@ -1,5 +1,12 @@
 {
   "skills": {
+    "typescript-react-reviewer": {
+      "commit": "07fa7eac95c2323f73e5a8a961b70bb9e207f1d0",
+      "computedHash": "5f345b10be5bbb15ceafea5616820c1a52b5353422a3e79b3f9ac57fd03adb0e",
+      "skillPath": "review-tool/skills/typescript-react-reviewer/SKILL.md",
+      "source": "dotneet/claude-code-marketplace",
+      "sourceType": "github"
+    },
     "vercel-react-best-practices": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",

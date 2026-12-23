@@ -43,6 +43,71 @@ function firstErrorMessage(errors: ReadonlyArray<unknown>) {
   return typeof error.message === 'string' ? error.message : undefined
 }
 
+function ContactField({
+  name,
+  label,
+  value,
+  errors,
+  placeholder,
+  onBlur,
+  onChange,
+  type,
+  multiline = false,
+}: {
+  name: string
+  label: string
+  value: string
+  errors: ReadonlyArray<unknown>
+  placeholder: string
+  onBlur: () => void
+  onChange: (value: string) => void
+  type?: string
+  multiline?: boolean
+}) {
+  const error = firstErrorMessage(errors)
+  const errorId = `${name}-error`
+
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={name} className="text-foreground">
+        {label}
+      </Label>
+      {multiline ? (
+        <Textarea
+          id={name}
+          name={name}
+          rows={6}
+          value={value}
+          onBlur={onBlur}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className={`resize-none ${fieldClassName}`}
+        />
+      ) : (
+        <Input
+          id={name}
+          name={name}
+          type={type}
+          value={value}
+          onBlur={onBlur}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className={fieldClassName}
+        />
+      )}
+      {error ? (
+        <p id={errorId} role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
 export function ContactForm() {
   const [isSuccess, setIsSuccess] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
@@ -112,148 +177,72 @@ export function ContactForm() {
     >
       <div className="grid gap-6 md:grid-cols-2">
         <form.Field name="name">
-          {(field) => {
-            const error = firstErrorMessage(field.state.meta.errors)
-            return (
-              <div className="space-y-2">
-                <Label htmlFor={field.name} className="text-foreground">
-                  Name
-                </Label>
-                <Input
-                  id={field.name}
-                  name={field.name}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={(event) => field.handleChange(event.target.value)}
-                  placeholder="Your name"
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby={error ? 'name-error' : undefined}
-                  className={fieldClassName}
-                />
-                {error && (
-                  <p
-                    id="name-error"
-                    role="alert"
-                    className="text-sm text-destructive"
-                  >
-                    {error}
-                  </p>
-                )}
-              </div>
-            )
-          }}
+          {(field) => (
+            <ContactField
+              name={field.name}
+              label="Name"
+              value={field.state.value}
+              errors={field.state.meta.errors}
+              placeholder="Your name"
+              onBlur={field.handleBlur}
+              onChange={field.handleChange}
+            />
+          )}
         </form.Field>
 
         <form.Field name="email">
-          {(field) => {
-            const error = firstErrorMessage(field.state.meta.errors)
-            return (
-              <div className="space-y-2">
-                <Label htmlFor={field.name} className="text-foreground">
-                  Email
-                </Label>
-                <Input
-                  id={field.name}
-                  name={field.name}
-                  type="email"
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={(event) => field.handleChange(event.target.value)}
-                  placeholder="you@example.com"
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby={error ? 'email-error' : undefined}
-                  className={fieldClassName}
-                />
-                {error && (
-                  <p
-                    id="email-error"
-                    role="alert"
-                    className="text-sm text-destructive"
-                  >
-                    {error}
-                  </p>
-                )}
-              </div>
-            )
-          }}
+          {(field) => (
+            <ContactField
+              name={field.name}
+              label="Email"
+              type="email"
+              value={field.state.value}
+              errors={field.state.meta.errors}
+              placeholder="you@example.com"
+              onBlur={field.handleBlur}
+              onChange={field.handleChange}
+            />
+          )}
         </form.Field>
       </div>
 
       <form.Field name="subject">
-        {(field) => {
-          const error = firstErrorMessage(field.state.meta.errors)
-          return (
-            <div className="space-y-2">
-              <Label htmlFor={field.name} className="text-foreground">
-                Subject
-              </Label>
-              <Input
-                id={field.name}
-                name={field.name}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.value)}
-                placeholder="What's this about?"
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? 'subject-error' : undefined}
-                className={fieldClassName}
-              />
-              {error && (
-                <p
-                  id="subject-error"
-                  role="alert"
-                  className="text-sm text-destructive"
-                >
-                  {error}
-                </p>
-              )}
-            </div>
-          )
-        }}
+        {(field) => (
+          <ContactField
+            name={field.name}
+            label="Subject"
+            value={field.state.value}
+            errors={field.state.meta.errors}
+            placeholder="What's this about?"
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+          />
+        )}
       </form.Field>
 
       <form.Field name="message">
-        {(field) => {
-          const error = firstErrorMessage(field.state.meta.errors)
-          return (
-            <div className="space-y-2">
-              <Label htmlFor={field.name} className="text-foreground">
-                Message
-              </Label>
-              <Textarea
-                id={field.name}
-                name={field.name}
-                rows={6}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.value)}
-                placeholder="Tell me about your project, opportunity, or question..."
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? 'message-error' : undefined}
-                className={`resize-none ${fieldClassName}`}
-              />
-              {error && (
-                <p
-                  id="message-error"
-                  role="alert"
-                  className="text-sm text-destructive"
-                >
-                  {error}
-                </p>
-              )}
-            </div>
-          )
-        }}
+        {(field) => (
+          <ContactField
+            name={field.name}
+            label="Message"
+            multiline
+            value={field.state.value}
+            errors={field.state.meta.errors}
+            placeholder="Tell me about your project, opportunity, or question..."
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+          />
+        )}
       </form.Field>
 
-      {serverError && (
+      {serverError ? (
         <div
           role="alert"
           className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive"
         >
           {serverError}
         </div>
-      )}
+      ) : null}
 
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
