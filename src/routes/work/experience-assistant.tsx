@@ -1,17 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { publicFacts } from '@/lib/public-facts'
-import type { NoteProposal } from '@/lib/assistant-schema'
-import type { SavedNote } from '@/lib/assistant-store'
-
-interface DraftResponse {
-  id: string
-  proposal: NoteProposal
-}
+import {
+  assistantErrorSchema,
+  draftResponseSchema,
+  notesResponseSchema,
+} from '@/lib/assistant-schema'
+import type { DraftResponse, SavedNote } from '@/lib/assistant-schema'
 
 export const Route = createFileRoute('/work/experience-assistant')({
   head: () => ({
@@ -27,6 +26,16 @@ export const Route = createFileRoute('/work/experience-assistant')({
   component: ExperienceAssistantPage,
 })
 
+function isAbortError(error: unknown) {
+  return error instanceof DOMException && error.name === 'AbortError'
+}
+
+async function readErrorMessage(response: Response, fallback: string) {
+  const body: unknown = await response.json().catch(() => null)
+  const parsed = assistantErrorSchema.safeParse(body)
+  return parsed.success && parsed.data.error ? parsed.data.error : fallback
+}
+
 function ExperienceAssistantPage() {
   const [question, setQuestion] = useState(
     'Which production results are safe to talk about in an interview?',
@@ -38,8 +47,33 @@ function ExperienceAssistantPage() {
   const [pending, setPending] = useState<'answer' | 'draft' | 'save' | null>(
     null,
   )
+  const requestAbortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    void fetch('/api/notes', { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) return
+        const parsed = notesResponseSchema.safeParse(await response.json())
+        if (parsed.success) setNotes(parsed.data.notes)
+      })
+      .catch((fetchError: unknown) => {
+        if (isAbortError(fetchError)) return
+        /* Saved notes stay empty if the list cannot be loaded. */
+      })
+
+    return () => {
+      controller.abort()
+      requestAbortRef.current?.abort()
+    }
+  }, [])
 
   const ask = async (mode: 'answer' | 'draft') => {
+    requestAbortRef.current?.abort()
+    const controller = new AbortController()
+    requestAbortRef.current = controller
+
     setError(null)
     setPending(mode)
     if (mode === 'answer') setAnswer('')
@@ -50,18 +84,23 @@ function ExperienceAssistantPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode, question }),
+        signal: controller.signal,
       })
 
       if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as {
-          error?: string
-        } | null
-        setError(body?.error || 'The assistant request failed.')
+        setError(
+          await readErrorMessage(response, 'The assistant request failed.'),
+        )
         return
       }
 
       if (mode === 'draft') {
-        setDraft((await response.json()) as DraftResponse)
+        const parsed = draftResponseSchema.safeParse(await response.json())
+        if (!parsed.success) {
+          setError('The assistant returned an invalid note draft.')
+          return
+        }
+        setDraft(parsed.data)
         return
       }
 
@@ -75,6 +114,10 @@ function ExperienceAssistantPage() {
       let text = ''
       let result = await reader.read()
       while (!result.done) {
+        if (controller.signal.aborted) {
+          await reader.cancel()
+          return
+        }
         text += decoder.decode(result.value, { stream: true })
         setAnswer(text)
         result = await reader.read()
@@ -82,15 +125,22 @@ function ExperienceAssistantPage() {
       if (!text.trim()) {
         setError('The model returned no answer. Try another question.')
       }
-    } catch {
+    } catch (requestError) {
+      if (isAbortError(requestError)) return
       setError('The assistant could not be reached.')
     } finally {
-      setPending(null)
+      if (requestAbortRef.current === controller) {
+        setPending(null)
+      }
     }
   }
 
   const confirm = async () => {
     if (!draft) return
+    requestAbortRef.current?.abort()
+    const controller = new AbortController()
+    requestAbortRef.current = controller
+
     setError(null)
     setPending('save')
     try {
@@ -98,21 +148,32 @@ function ExperienceAssistantPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: draft.id }),
+        signal: controller.signal,
       })
-      const body = (await response.json()) as {
-        error?: string
-        notes?: SavedNote[]
-      }
+      const body: unknown = await response.json()
       if (!response.ok) {
-        setError(body.error || 'The note was not saved.')
+        const parsedError = assistantErrorSchema.safeParse(body)
+        setError(
+          parsedError.success && parsedError.data.error
+            ? parsedError.data.error
+            : 'The note was not saved.',
+        )
         return
       }
-      setNotes(body.notes ?? [])
+      const parsed = notesResponseSchema.safeParse(body)
+      if (!parsed.success) {
+        setError('The note was saved, but the notes list could not be read.')
+        return
+      }
+      setNotes(parsed.data.notes)
       setDraft(null)
-    } catch {
+    } catch (requestError) {
+      if (isAbortError(requestError)) return
       setError('The save request could not be reached.')
     } finally {
-      setPending(null)
+      if (requestAbortRef.current === controller) {
+        setPending(null)
+      }
     }
   }
 
@@ -127,22 +188,21 @@ function ExperienceAssistantPage() {
           Experience assistant
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          This demo answers from a fixed list of public resume facts. It
-          streams the reply, and a separate action asks the model for a
-          structured note through a tool call. Nothing is stored until you
-          confirm. There is no retrieval pipeline, vector database, or agent
-          workflow.
+          This demo answers from a fixed list of public resume facts. It streams
+          the reply, and a separate action asks the model for a structured note
+          through a tool call. Nothing is stored until you confirm. There is no
+          retrieval pipeline, vector database, or agent workflow.
         </p>
 
         <section className="mt-10 space-y-3 text-sm leading-relaxed text-muted-foreground">
           <h2 className="text-xl font-bold text-foreground">How it is built</h2>
           <p>
-            The page is React. “Answer” calls a server route that streams
-            tokens from the OpenAI chat API. “Draft a note” calls the same
-            route with tool calling forced to <code>proposeInterviewNote</code>
-            . The arguments are validated with Zod and held in server memory.
-            “Save note” is a second route that writes the note only when that
-            draft id still exists.
+            The page is React. “Answer” calls a server route that streams tokens
+            from the OpenAI chat API. “Draft a note” calls the same route with
+            tool calling forced to <code>proposeInterviewNote</code>. The
+            arguments are validated with Zod and held in server memory. “Save
+            note” is a second route that writes the note only when that draft id
+            still exists.
           </p>
         </section>
 
@@ -165,9 +225,9 @@ function ExperienceAssistantPage() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button type="submit" disabled={pending !== null}>
-              {pending === 'answer' && (
+              {pending === 'answer' ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              )}
+              ) : null}
               Answer
             </Button>
             <Button
@@ -176,22 +236,22 @@ function ExperienceAssistantPage() {
               disabled={pending !== null}
               onClick={() => void ask('draft')}
             >
-              {pending === 'draft' && (
+              {pending === 'draft' ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              )}
+              ) : null}
               Draft a note
             </Button>
           </div>
         </form>
 
-        {error && (
+        {error ? (
           <div
             role="alert"
             className="mt-6 rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive"
           >
             {error}
           </div>
-        )}
+        ) : null}
 
         <section className="mt-8" aria-live="polite">
           <h2 className="text-lg font-bold text-foreground">Answer</h2>
@@ -200,11 +260,9 @@ function ExperienceAssistantPage() {
           </p>
         </section>
 
-        {draft && (
+        {draft ? (
           <section className="mt-8 rounded-2xl border border-primary/30 bg-surface p-6">
-            <h2 className="text-lg font-bold text-foreground">
-              Proposed note
-            </h2>
+            <h2 className="text-lg font-bold text-foreground">Proposed note</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               This is not saved yet. Confirm to write it on the server.
             </p>
@@ -230,9 +288,9 @@ function ExperienceAssistantPage() {
                 disabled={pending !== null}
                 onClick={() => void confirm()}
               >
-                {pending === 'save' && (
+                {pending === 'save' ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                )}
+                ) : null}
                 Save note
               </Button>
               <Button
@@ -245,13 +303,13 @@ function ExperienceAssistantPage() {
               </Button>
             </div>
           </section>
-        )}
+        ) : null}
 
         <section className="mt-8">
           <h2 className="text-lg font-bold text-foreground">Saved notes</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Saved in this server process only. Restarting the app clears them.
-            Nothing is emailed.
+            Saved for this browser session on the server. Restarting the app
+            clears them. Nothing is emailed.
           </p>
           {notes.length === 0 ? (
             <p className="mt-3 text-sm text-muted-foreground">

@@ -1,13 +1,12 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
 } from '@tanstack/react-router'
-import { type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import appCss from '../styles.css?url'
 import { Navbar } from '@/components/layout/navbar'
@@ -76,58 +75,56 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   )
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
-  {
-    head: () => ({
-      meta: [
-        { charSet: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        {
-          title: 'Doran Yilla | Full-Stack Software Engineer',
-        },
-        {
-          name: 'description',
-          content:
-            'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
-        },
-        { name: 'author', content: 'Doran Yilla' },
-        {
-          property: 'og:title',
-          content: 'Doran Yilla | Full-Stack Software Engineer',
-        },
-        {
-          property: 'og:description',
-          content:
-            'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
-        },
-        { property: 'og:type', content: 'website' },
-        { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:site', content: '@DoranYilla' },
-      ],
-      links: [
-        {
-          rel: 'stylesheet',
-          href: appCss,
-        },
-        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
-      ],
-    }),
-    shellComponent: RootShell,
-    component: RootComponent,
-    notFoundComponent: NotFoundComponent,
-    errorComponent: ErrorComponent,
-  },
-)
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      {
+        title: 'Doran Yilla | Full-Stack Software Engineer',
+      },
+      {
+        name: 'description',
+        content:
+          'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
+      },
+      { name: 'author', content: 'Doran Yilla' },
+      {
+        property: 'og:title',
+        content: 'Doran Yilla | Full-Stack Software Engineer',
+      },
+      {
+        property: 'og:description',
+        content:
+          'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
+      },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:site', content: '@DoranYilla' },
+    ],
+    links: [
+      {
+        rel: 'stylesheet',
+        href: appCss,
+      },
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
+})
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen antialiased" suppressHydrationWarning>
         {children}
         {import.meta.env.DEV ? (
           <TanStackDevtools
@@ -149,18 +146,14 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext()
-
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-          <Footer />
-        </div>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <div className="flex min-h-screen flex-col">
+        <Navbar />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <Footer />
+      </div>
+    </ThemeProvider>
   )
 }
