@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 import {
   Cloud,
   Code2,
@@ -46,8 +47,8 @@ export function TechStackSection({
   setTechFilter,
   setActiveJobIdx,
 }: {
-  techFilter: string | null
-  setTechFilter: (t: string | null) => void
+  techFilter: string[]
+  setTechFilter: Dispatch<SetStateAction<string[]>>
   setActiveJobIdx: (i: number) => void
 }) {
   const [query, setQuery] = useState('')
@@ -70,12 +71,15 @@ export function TechStackSection({
   const visibleCount = filteredStack.flatMap((g) => g.items).length
 
   const onTechClick = (tech: string) => {
-    const already = techFilter === tech
-    const next = already ? null : tech
-    setTechFilter(next)
+    const already = techFilter.includes(tech)
+    setTechFilter((current) =>
+      current.includes(tech)
+        ? current.filter((item) => item !== tech)
+        : [...current, tech],
+    )
 
-    if (next) {
-      const firstMatch = timeline.findIndex((j) => j.tags.includes(next))
+    if (!already) {
+      const firstMatch = timeline.findIndex((j) => j.tags.includes(tech))
       if (firstMatch >= 0) {
         setActiveJobIdx(firstMatch)
         const el = document.getElementById('experience')
@@ -99,8 +103,8 @@ export function TechStackSection({
               Tools I build with
             </h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
-              Click any technology to filter the experience section below and
-              see where it was used.
+              Click one or more technologies to filter the experience section
+              below and see where they were used.
             </p>
           </div>
 
@@ -130,15 +134,17 @@ export function TechStackSection({
               ) : null}
             </div>
 
-            {techFilter ? (
+            {techFilter.length > 0 ? (
               <button
                 type="button"
-                onClick={() => setTechFilter(null)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-all hover:bg-primary/15"
+                onClick={() => setTechFilter([])}
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-all hover:bg-primary/15"
               >
-                <Filter className="h-3 w-3" />
-                Filtering: {techFilter}
-                <X className="h-3 w-3" />
+                <Filter className="h-3 w-3 shrink-0" />
+                <span className="truncate">
+                  Filtering: {techFilter.join(', ')}
+                </span>
+                <X className="h-3 w-3 shrink-0" />
               </button>
             ) : null}
           </div>
@@ -238,7 +244,7 @@ export function TechStackSection({
                       <div key={t} className="group/tech relative">
                         <TechBadge
                           name={t}
-                          active={techFilter === t}
+                          active={techFilter.includes(t)}
                           onClick={() => onTechClick(t)}
                         />
                         {freq > 0 ? (

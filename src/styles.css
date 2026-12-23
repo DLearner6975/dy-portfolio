@@ -3,6 +3,7 @@
 @source "../src/components/layout";
 @source "../src/components/sections";
 @source "../src/components/work";
+@source "../src/components/resume";
 @source "../src/components/contact-form.tsx";
 @source "../src/components/theme-toggle.tsx";
 @source "../src/components/ui/button.tsx";

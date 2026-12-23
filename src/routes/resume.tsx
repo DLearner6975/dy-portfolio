@@ -64,7 +64,7 @@ const education = [
 ]
 
 function ResumePage() {
-  const [techFilter, setTechFilter] = useState<string | null>(null)
+  const [techFilter, setTechFilter] = useState<string[]>([])
   const [activeJobIdx, setActiveJobIdx] = useState(0)
 
   return (

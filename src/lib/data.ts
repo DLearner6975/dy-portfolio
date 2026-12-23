@@ -222,7 +222,7 @@ export const experience: ExperienceRole[] = [
       'Material UI',
       'Web API',
       'ASP.NET Core',
-      'Asp.Net Web Forms',
+      'ASP.NET Web Forms',
       'ASP.NET MVC',
       'Selenium',
       'Cypress',

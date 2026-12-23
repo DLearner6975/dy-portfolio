@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { Dispatch, KeyboardEvent, SetStateAction } from 'react'
 import { Briefcase } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { experience as timeline } from '@/lib/data'
@@ -12,18 +12,18 @@ export function ExperienceSection({
   activeJobIdx,
   setActiveJobIdx,
 }: {
-  techFilter: string | null
-  setTechFilter: (t: string | null) => void
+  techFilter: string[]
+  setTechFilter: Dispatch<SetStateAction<string[]>>
   activeJobIdx: number
   setActiveJobIdx: (i: number) => void
 }) {
   const [collapsedJobIdx, setCollapsedJobIdx] = useState<number | null>(null)
   const railRef = useRef<HTMLDivElement | null>(null)
 
-  const allTechs = Array.from(new Set(timeline.flatMap((j) => j.tags)))
   const active = timeline[activeJobIdx] ?? timeline[0]
   const isDimmed = (i: number) =>
-    techFilter !== null && !timeline[i].tags.includes(techFilter)
+    techFilter.length > 0 &&
+    !techFilter.some((tech) => timeline[i].tags.includes(tech))
 
   const onRailKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowDown') {
@@ -46,38 +46,20 @@ export function ExperienceSection({
           <div className="h-px flex-1 bg-border" />
         </div>
 
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Filter:
-          </span>
-          {allTechs.map((t) => {
-            const isActiveFilter = techFilter === t
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTechFilter(isActiveFilter ? null : t)}
-                className={cn(
-                  'rounded-full border px-2.5 py-0.5 text-xs font-medium transition-all',
-                  isActiveFilter
-                    ? 'border-primary/50 bg-primary/15 text-primary shadow-[0_0_15px_-6px_var(--glow)]'
-                    : 'border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground',
-                )}
-              >
-                {t}
-              </button>
-            )
-          })}
-          {techFilter ? (
+        {techFilter.length > 0 ? (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-full border border-primary/40 bg-primary/10 px-4 py-2">
+            <p className="text-sm font-medium text-primary">
+              Filtering: {techFilter.join(', ')}
+            </p>
             <button
               type="button"
-              onClick={() => setTechFilter(null)}
+              onClick={() => setTechFilter([])}
               className="text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
             >
               Clear
             </button>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
 
         <div className="hidden gap-6 md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)]">
           <div
