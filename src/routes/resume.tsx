@@ -1,14 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import {
-  Download,
-  Linkedin,
-  Github,
-  Zap,
-  Cloud,
-  GraduationCap,
-  Sparkles,
-} from 'lucide-react'
+import { Download, Zap, Cloud, GraduationCap, Sparkles } from 'lucide-react'
+import { Linkedin, Github } from '@thesvg/react'
 import { profile } from '@/lib/profile'
 import { achievements, resumeStack } from '@/lib/data'
 import { ElevatedCard } from '@/components/ui/elevated-card'
@@ -108,7 +101,7 @@ function ResumePage() {
               AWS · Azure
             </span>
             <span className="rounded-full border border-border bg-surface px-3 py-1">
-              React · Next.js · TypeScript
+              React · Next.js · .Net· .Node.js
             </span>
           </div>
 

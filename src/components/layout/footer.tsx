@@ -1,10 +1,11 @@
-import { Code2, Github, Linkedin, Mail } from 'lucide-react'
+import { Code2, Mail } from 'lucide-react'
+import { Linkedin, Github, Gmail } from '@thesvg/react'
 import { profile } from '@/lib/profile'
 
 const socialLinks = [
   { label: 'GitHub', href: profile.github, icon: Github },
   { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },
-  { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: Gmail },
 ]
 
 export function Footer() {

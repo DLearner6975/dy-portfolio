@@ -34,7 +34,6 @@ export const techLinks: Record<string, string> = {
   CSS: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
   CSS3: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
   Python: 'https://docs.python.org/3/',
-  'Redux Toolkit': 'https://redux-toolkit.js.org',
   'Chakra UI': 'https://chakra-ui.com',
   'React Native': 'https://reactnative.dev',
   'Drizzle ORM': 'https://orm.drizzle.team',
