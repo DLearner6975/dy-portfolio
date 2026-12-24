@@ -10,7 +10,7 @@ export const Route = createFileRoute('/work/')({
       {
         name: 'description',
         content:
-          'Case studies from production client delivery, a full-stack personal application, a frontend sample, and a labeled AI portfolio project.',
+          'Case studies from production client delivery, a full-stack personal application, a Next.js Pokémon explorer, and a labeled AI portfolio project.',
       },
     ],
   }),

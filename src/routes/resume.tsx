@@ -282,7 +282,7 @@ function ResumePage() {
             </Link>
           </div>
           <p className="mt-8 inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <Cloud className="h-3.5 w-3.5" /> Last updated · November 2026
+            <Cloud className="h-3.5 w-3.5" /> Last updated · December 2026
           </p>
         </div>
       </section>

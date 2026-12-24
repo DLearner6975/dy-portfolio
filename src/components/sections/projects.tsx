@@ -72,7 +72,7 @@ export function Projects() {
             to="/work"
             className="text-sm font-semibold text-primary hover:underline"
           >
-            All work, including the frontend sample and the AI portfolio project
+            All work, including the Pokémon explorer and the AI portfolio project
           </Link>
         </div>
       </div>

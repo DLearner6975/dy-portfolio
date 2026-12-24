@@ -148,6 +148,7 @@ export const skillCategories: SkillCategory[] = [
       'Docker',
       'GitHub Actions',
       'Vercel',
+      'Netlify',
       'CI/CD',
     ],
   },

@@ -180,10 +180,10 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'pikachu-and-friends',
     title: 'Pikachu and Friends',
-    eyebrow: 'Personal project · frontend',
-    role: 'Built the client',
+    eyebrow: 'Personal project',
+    role: 'Designed and built the application',
     summary:
-      'A Next.js client over PokeAPI. It shows typed data shaping, caching, and a reducer-driven store. It is not a system I host end to end.',
+      'A Next.js Pokémon explorer for browsing, filtering, and inspecting a large PokeAPI catalog, with a normalized data layer, a reducer-driven store, and a public Vercel deployment.',
     image: pikachuFriendsImage,
     featured: true,
     evidence: 'Personal project',
@@ -191,24 +191,50 @@ export const caseStudies: CaseStudy[] = [
       demo: 'https://pokemon-app-nine-amber.vercel.app/',
       repo: 'https://github.com/DLearner6975/pokemon-app',
     },
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+    tags: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'PokeAPI',
+      'Radix UI',
+      'Lucide',
+      'Embla Carousel',
+      'tsParticles',
+      'Vercel',
+      'GitHub Actions',
+    ],
     sections: [
       {
         title: 'Overview',
         paragraphs: [
-          'This is a personal frontend project inspired by my kids and Pokémon. It reads the public PokeAPI and presents that data in a Next.js interface styled with Tailwind CSS and shadcn/ui.',
+          'Pikachu and Friends is a personal Next.js project: a Pokémon explorer where people browse a large catalog, filter it, and open a species for stats, types, and evolutions. On this site it is the public sample of an application I designed and built around PokeAPI, from the server data layer through the interactive client and the Vercel host.',
+          'A visitor can search the catalog by name and filter by type, generation, habitat, shape, color, legendary, and mythical. Results are paginated. Each card shows artwork, types, and abilities, and flips to reveal more of the record. Opening a Pokémon loads a detail page with height, weight, category, abilities, base stats, damage relations, and the evolution chain. Previous and next controls, plus a species picker, move through the catalog.',
+          'Search and filter state is written into the URL, so a result set can be shared and restored on reload. The list route bootstraps the catalog on the server, hydrates a reducer-driven store, and then lets the client handle search, filters, and pagination from typed records.',
+          'The app is Next.js 15, React 19, and TypeScript, styled with Tailwind CSS and shadcn/ui. Server code fetches PokeAPI catalog, species, evolution, and type endpoints, normalizes the records, caches them, and builds filter indexes. Production runs on Vercel, and GitHub Actions lints and builds on pull requests and on push to main.',
+          'The live app and the GitHub repository are both public. The sections below go through the client, the data layer, and the deployment in more detail.',
         ],
       },
       {
         title: 'Frontend',
         paragraphs: [
-          'The client normalizes API records, caches them, and keeps view state in a reducer-driven store so repeated views do not depend on raw response shape. That is the engineering point of the project.',
+          'The client is React 19 and TypeScript on the Next.js App Router. Tailwind CSS, shadcn/ui, and Radix UI handle the interface. Lucide supplies icons, Embla Carousel shows detail artwork, and tsParticles adds the background animation.',
+          'Catalog, search, filters, and pagination live in a reducer-backed store shared through React Context and custom hooks. Selectors derive the current page, filter option counts, and matching ids from precomputed indexes. Search input is deferred so typing stays responsive while the filtered list updates. Changing a filter or the query resets the page and writes the new state into the URL.',
         ],
       },
       {
-        title: 'What this project does not show',
+        title: 'Data',
         paragraphs: [
-          'There is no database, authentication, or API that I operate. Deployment is a static client on Vercel in front of a third-party API. I treat it as a frontend sample, not as proof of backend or cloud work.',
+          'The data source is the public PokeAPI. The catalog load requests up to 1,025 Pokémon, then fetches details and species for each record with a concurrency limit of 24. Detail pages also load the evolution chain and type data for damage relations.',
+          'Raw responses are normalized into typed entities with id, name, artwork, types, abilities, stats, generation, habitat, shape, color, and legendary or mythical flags. The catalog stores entities by id, a name lookup, and indexes for each filter dimension. Fetch results revalidate after 24 hours, and the normalized catalog is cached with next/cache so later requests reuse the prepared data.',
+        ],
+      },
+      {
+        title: 'Deployment',
+        paragraphs: [
+          'The production app is hosted on Vercel at pokemon-app-nine-amber.vercel.app. The Next.js server renders the list and detail routes, fetches PokeAPI on the server, and serves the interactive client.',
+          'GitHub Actions installs dependencies with pnpm, then runs lint and a production build on pull requests and on push to main.',
         ],
       },
     ],
