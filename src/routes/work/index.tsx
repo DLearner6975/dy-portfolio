@@ -10,7 +10,7 @@ export const Route = createFileRoute('/work/')({
       {
         name: 'description',
         content:
-          'Case studies from production client delivery, a full-stack personal application, a Next.js Pokémon explorer, and a labeled AI portfolio project.',
+          'Case studies for Viber Hotspot, Pikachu and Friends, and this portfolio site.',
       },
     ],
   }),
@@ -75,12 +75,6 @@ function WorkIndexPage() {
             </Link>
           </article> */}
         </div>
-
-        <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
-          This website is TanStack Start, React, TypeScript, Tailwind CSS, and a
-          contact form validated with Zod on the client and the server. It is
-          not listed as a featured system.
-        </p>
       </div>
     </main>
   )

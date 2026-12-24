@@ -1,5 +1,6 @@
 import viberHotspotImage from '@/assets/viber-hotspot.webp'
 import pikachuFriendsImage from '@/assets/pikachu-and-friends.webp'
+import myPortfolioImage from '@/assets/my-portfolio.webp'
 
 export interface CaseStudySection {
   title: string
@@ -235,6 +236,75 @@ export const caseStudies: CaseStudy[] = [
         paragraphs: [
           'The production app is hosted on Vercel at pokemon-app-nine-amber.vercel.app. The Next.js server renders the list and detail routes, fetches PokeAPI on the server, and serves the interactive client.',
           'GitHub Actions installs dependencies with pnpm, then runs lint and a production build on pull requests and on push to main.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'my-portfolio',
+    title: 'My Portfolio',
+    eyebrow: 'Personal project',
+    role: 'Designed and built the application',
+    summary:
+      'This website: a TanStack Start portfolio with typed case studies, an interactive resume, light and dark themes, and a contact form validated with Zod on the client and the server, deployed on Netlify.',
+    image: myPortfolioImage,
+    featured: true,
+    evidence: 'Personal project',
+    links: {
+      demo: 'https://doran-yilla.netlify.app/',
+      repo: 'https://github.com/DLearner6975/dy-portfolio',
+    },
+    tags: [
+      'TanStack Start',
+      'TanStack Router',
+      'TanStack Form',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Zod',
+      'Vite',
+      'Nodemailer',
+      'Netlify',
+      'Lucide',
+    ],
+    sections: [
+      {
+        title: 'Overview',
+        paragraphs: [
+          'My Portfolio is this website: a personal site that presents professional experience, public project write-ups, and a way to get in touch. On this site it is the application I designed and built to host that record, from the routed pages through the contact server function and the Netlify host.',
+          'A visitor can start on the home page, which introduces the work, lists selected case studies, groups technical skills, and ends with a contact call to action. The Work page lists each public case study. Each study has its own route with the role, evidence type, stack tags, optional live and source links, and a written breakdown of the system.',
+          'The Experience page is the interactive resume. It shows years of experience, company count, technology count, and the two clouds used in production work, then a searchable tech stack. Selecting one or more technologies filters the experience timeline to the roles that used them. On a wide screen the timeline is a keyboard-navigable list beside a detail card. On a small screen each role expands in place. The page also lists highlighted achievements, education, and a downloadable resume PDF.',
+          'The Contact page pairs email, location, and response-time details with a form for name, email, subject, and message. Light and dark themes follow the stored preference or the system setting, and a toggle in the header switches them. The site is TanStack Start, React 19, and TypeScript, styled with Tailwind CSS. Production runs on Netlify.',
+          'The live site and the GitHub repository are both public. The sections below go through the client, the resume page, the contact path, and the deployment in more detail.',
+        ],
+      },
+      {
+        title: 'Frontend',
+        paragraphs: [
+          'The client is React 19 and TypeScript on TanStack Start. TanStack Router generates routes from files under src/routes, including the home page, work index, case-study pages, resume, contact, and a sitemap.xml server route. Each route sets its own title and description. The root route supplies the document shell, shared navigation, footer, theme provider, and not-found and error screens.',
+          'Tailwind CSS 4 and a small set of shared UI components handle the interface. Lucide supplies icons. The header stays fixed, gains a blurred background after scroll, and collapses into a menu on small screens. An inline script applies the saved or preferred theme before hydration so the first paint uses the correct colors. The choice is stored in localStorage. Case-study content, resume data, and profile links live in typed modules, so the pages render from one source of record.',
+        ],
+      },
+      {
+        title: 'Resume',
+        paragraphs: [
+          'The Experience page keeps tech-stack filters and the active role in page state. The stack can be searched by name and narrowed by category. Clicking a technology adds it to the filter, opens the first matching role, and scrolls to the experience section. Roles that do not include the selected technologies stay visible and dimmed, so the rest of the timeline remains in view.',
+          'On a wide screen the timeline is a listbox. Arrow keys move between roles, and the detail card shows the period, title, tags, and bullets for the active job. On a small screen the same roles become expandable rows. Summary figures for years, companies, technologies, and clouds count up when they enter the viewport.',
+        ],
+      },
+      {
+        title: 'Contact',
+        paragraphs: [
+          'The form uses TanStack Form. Zod validates name, email, subject, and message on the client, with field-level errors tied to the inputs through aria-invalid and aria-describedby. After a valid submit, a TanStack Start server function parses the same shape again with Zod before any email is sent.',
+          'The server function sends mail through Nodemailer and Gmail SMTP. Credentials stay in environment variables. Message fields are escaped before they are written into the HTML body, and the visitor email is set as Reply-To. If mail is not configured or the send fails, the form shows an error. A successful send replaces the form with a confirmation and a way to send another message.',
+        ],
+      },
+      {
+        title: 'Deployment',
+        paragraphs: [
+          'The production site is hosted on Netlify at doran-yilla.netlify.app. The Vite build uses the Netlify TanStack Start plugin. netlify.toml runs vite build and publishes the client output. TanStack Start server-renders the routes, then hydrates the interactive client.',
+          'A sitemap.xml route lists the public pages and case studies and caches the response for an hour. Server middleware and the server entry turn unexpected failures into a generic error page with a retry and a link home.',
         ],
       },
     ],

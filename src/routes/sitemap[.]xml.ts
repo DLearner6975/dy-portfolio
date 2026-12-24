@@ -35,6 +35,11 @@ export const Route = createFileRoute('/sitemap.xml')({
             priority: '0.6',
           },
           {
+            path: '/work/my-portfolio',
+            changefreq: 'monthly',
+            priority: '0.6',
+          },
+          {
             path: '/work/experience-assistant',
             changefreq: 'monthly',
             priority: '0.7',
