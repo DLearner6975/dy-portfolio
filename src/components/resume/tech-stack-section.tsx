@@ -193,7 +193,7 @@ export function TechStackSection({
           className={cn(
             'grid gap-4',
             isFilteredView
-              ? 'mx-auto max-w-4xl md:grid-cols-2'
+              ? 'grid-cols-1'
               : 'md:grid-cols-2 lg:grid-cols-12',
           )}
         >
