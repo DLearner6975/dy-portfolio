@@ -53,8 +53,8 @@ function WorkIndexPage() {
               </Link>
             </article>
           ))}
-
-          <article className="rounded-2xl border border-primary/30 bg-surface p-6 md:p-8">
+          {/* TODO: Add the experience assistant back in */}
+          {/* <article className="rounded-2xl border border-primary/30 bg-surface p-6 md:p-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">
               Portfolio project · not production
             </p>
@@ -73,13 +73,13 @@ function WorkIndexPage() {
               Open the assistant
               <ArrowUpRight className="h-4 w-4" />
             </Link>
-          </article>
+          </article> */}
         </div>
 
         <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
-          This website is TanStack Start, React, TypeScript, Tailwind CSS, and
-          a contact form validated with Zod on the client and the server. It
-          is not listed as a featured system.
+          This website is TanStack Start, React, TypeScript, Tailwind CSS, and a
+          contact form validated with Zod on the client and the server. It is
+          not listed as a featured system.
         </p>
       </div>
     </main>

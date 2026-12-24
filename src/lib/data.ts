@@ -175,16 +175,17 @@ export const skillCategories: SkillCategory[] = [
     note: 'Coding tools used on the job. This is not AI application engineering.',
     skills: ['Cursor', 'GitHub Copilot', 'ChatGPT'],
   },
-  {
-    title: 'AI engineering',
-    note: 'Shown only in the experience-assistant portfolio project. Not production client work.',
-    skills: [
-      'OpenAI API',
-      'Structured outputs',
-      'Tool calling',
-      'Streaming responses',
-    ],
-  },
+  // TODO: Add the experience assistant back in
+  // {
+  //   title: 'AI engineering',
+  //   note: 'Shown only in the experience-assistant portfolio project. Not production client work.',
+  //   skills: [
+  //     'OpenAI API',
+  //     'Structured outputs',
+  //     'Tool calling',
+  //     'Streaming responses',
+  //   ],
+  // },
 ]
 
 export const experience: ExperienceRole[] = [

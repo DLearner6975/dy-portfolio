@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import { SectionHeader } from '@/components/ui/section-header'
 import { ElevatedCard } from '@/components/ui/elevated-card'
 import { skillCategories } from '@/lib/data'
@@ -38,14 +37,15 @@ export function Skills() {
                   </span>
                 ))}
               </div>
-              {category.title === 'AI engineering' && (
+              {/* TODO: Add the experience assistant back in */}
+              {/* {category.title === 'AI engineering' && (
                 <Link
                   to="/work/experience-assistant"
                   className="relative mt-4 inline-flex text-sm font-semibold text-primary hover:underline"
                 >
                   Open the portfolio project
                 </Link>
-              )}
+              )} */}
             </ElevatedCard>
           ))}
         </div>
