@@ -38,29 +38,26 @@ export const proofPoints = [
 
 export const aboutContent = {
   headline:
-    'I build production applications from the interface through the API and the database.',
+    "I'm a Software Engineer who thrives on solving complex problems with elegant, maintainable code.",
   paragraphs: [
-    'For the last 10 years I have shipped and maintained web applications for enterprise teams and government clients. At Dynamo Technologies that included the U.S. Geological Survey: React and Next.js interfaces, Node.js services, and Azure-hosted data.',
-    'Earlier work includes production React and Next.js features on AWS at On3, full-stack React and .NET systems at Eduphoria, and ASP.NET MVC applications for the City of Houston.',
-    'Cursor and GitHub Copilot are part of how I deliver. They are development tools. They are not a substitute for the production systems above, and they are separate from the AI portfolio project on this site.',
+    "My focus is on building systems that scale, whether that's architecting microservices, optimizing database queries, or crafting responsive user interfaces.",
+    "What excites me most is the constant evolution of technology. I'm not tied to a single stack or framework — I adapt to whatever tools best solve the problem at hand. Give me a new language, framework, or platform, and I'll dive deep to master it. This adaptability has allowed me to work across React, TypeScript, C#, Node.js, and countless other technologies throughout my career.",
+    "I believe great engineering is about more than code — it's about understanding systems, collaborating with teams, and continuously learning. Whether I'm debugging a complex distributed system or learning a new technology to meet project needs, I approach every challenge with curiosity and determination.",
   ],
 }
 
 export const aboutHighlights = [
   {
-    title: 'Public-sector delivery',
-    description:
-      '15+ user-facing features for government clients, including the U.S. Geological Survey.',
+    title: 'Clean Code',
+    description: 'Elegant, maintainable solutions that stand the test of time.',
   },
   {
-    title: 'Measured results',
-    description:
-      'API time from 450 ms to 120 ms, a critical page from 4.2 s to 1.1 s, and test coverage from 35% to 82%.',
+    title: 'Fast Learner',
+    description: 'Adapts quickly to new languages, frameworks, and platforms.',
   },
   {
-    title: 'Production operations',
-    description:
-      'Azure Monitor, Application Insights, and CloudWatch used while supporting live applications.',
+    title: 'Team Player',
+    description: 'Collaborates effectively and values shared understanding.',
   },
 ]
 
