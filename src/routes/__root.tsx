@@ -126,7 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         {children}
-        {import.meta.env.DEV ? (
+        {import.meta.env.DEV && (
           <TanStackDevtools
             config={{
               position: 'bottom-right',
@@ -138,7 +138,7 @@ function RootShell({ children }: { children: ReactNode }) {
               },
             ]}
           />
-        ) : null}
+        )}
         <Scripts />
       </body>
     </html>

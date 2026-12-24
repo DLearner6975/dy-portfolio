@@ -99,11 +99,11 @@ function ContactField({
           className={fieldClassName}
         />
       )}
-      {error ? (
+      {error && (
         <p id={errorId} role="alert" className="text-sm text-destructive">
           {error}
         </p>
-      ) : null}
+      )}
     </div>
   )
 }
@@ -235,14 +235,14 @@ export function ContactForm() {
         )}
       </form.Field>
 
-      {serverError ? (
+      {serverError && (
         <div
           role="alert"
           className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive"
         >
           {serverError}
         </div>
-      ) : null}
+      )}
 
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
