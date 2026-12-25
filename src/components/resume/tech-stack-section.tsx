@@ -29,6 +29,19 @@ function isStackTitle(title: string): title is StackTitle {
   return title in stackIcons
 }
 
+const stackSpans: Record<StackTitle, string> = {
+  Frontend: 'lg:col-span-7',
+  Backend: 'lg:col-span-5',
+  Cloud: 'lg:col-span-7',
+  Database: 'lg:col-span-5',
+  'Testing & Tools': 'lg:col-span-12',
+}
+
+function getGroupSpan(title: string, isFilteredView: boolean) {
+  if (isFilteredView) return ''
+  return isStackTitle(title) ? stackSpans[title] : 'lg:col-span-12'
+}
+
 const stack = resumeStack.map((group) => ({
   ...group,
   icon: isStackTitle(group.title) ? stackIcons[group.title] : Layout,
@@ -124,7 +137,7 @@ export function TechStackSection({
                 placeholder="Find a technology..."
                 className="h-10 w-full rounded-full border border-border bg-surface pl-9 pr-8 text-sm text-foreground outline-none ring-ring transition-all placeholder:text-muted-foreground focus:border-primary/40 focus:ring-2 focus:ring-primary/20"
               />
-              {query ? (
+              {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
@@ -133,10 +146,10 @@ export function TechStackSection({
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
-              ) : null}
+              )}
             </div>
 
-            {techFilter.length > 0 ? (
+            {!!techFilter.length && (
               <button
                 type="button"
                 onClick={() => setTechFilter([])}
@@ -148,7 +161,7 @@ export function TechStackSection({
                 </span>
                 <X className="h-3 w-3 shrink-0" />
               </button>
-            ) : null}
+            )}
           </div>
         </div>
 
@@ -192,24 +205,12 @@ export function TechStackSection({
         <div
           className={cn(
             'grid gap-4',
-            isFilteredView
-              ? 'mx-auto max-w-4xl md:grid-cols-2'
-              : 'md:grid-cols-2 lg:grid-cols-12',
+            isFilteredView ? 'grid-cols-1' : 'md:grid-cols-2 lg:grid-cols-12',
           )}
         >
           {filteredStack.map((group, gi) => {
             const Icon = group.icon
-            const span = !isFilteredView
-              ? group.title === 'Frontend'
-                ? 'lg:col-span-7'
-                : group.title === 'Backend'
-                  ? 'lg:col-span-5'
-                  : group.title === 'Cloud'
-                    ? 'lg:col-span-7'
-                    : group.title === 'Database'
-                      ? 'lg:col-span-5'
-                      : 'lg:col-span-12'
-              : ''
+            const span = getGroupSpan(group.title, isFilteredView)
             return (
               <div
                 key={group.title}
@@ -251,25 +252,25 @@ export function TechStackSection({
                           active={techFilter.includes(t)}
                           onClick={() => onTechClick(t)}
                         />
-                        {freq > 0 ? (
+                        {freq > 0 && (
                           <span className="pointer-events-none absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-primary-foreground opacity-0 transition-opacity group-hover/tech:opacity-100">
                             {freq}
                           </span>
-                        ) : null}
+                        )}
                       </div>
                     )
                   })}
                 </div>
 
-                {!isFilteredView && group.title === 'Frontend' ? (
+                {!isFilteredView && group.title === 'Frontend' && (
                   <div className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 rounded-full bg-primary/5 blur-2xl" />
-                ) : null}
+                )}
               </div>
             )
           })}
         </div>
 
-        {visibleCount === 0 ? (
+        {visibleCount === 0 && (
           <div className="mt-8 rounded-2xl border border-dashed border-border bg-surface p-8 text-center">
             <p className="text-muted-foreground">
               No technologies match "{query}".
@@ -282,7 +283,7 @@ export function TechStackSection({
               Clear search
             </button>
           </div>
-        ) : null}
+        )}
 
         <p className="mt-4 text-center text-xs text-muted-foreground">
           Showing {visibleCount} of {allTechCount} technologies

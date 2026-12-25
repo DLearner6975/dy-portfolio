@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ExternalLink, Github } from 'lucide-react'
+import { TechBadge } from '@/components/resume/tech-badge'
 import type { CaseStudy } from '@/lib/case-studies'
 
 export function CaseStudyView({ study }: { study: CaseStudy }) {
@@ -48,12 +49,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
 
         <div className="mt-6 flex flex-wrap gap-2">
           {study.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground"
-            >
-              {tag}
-            </span>
+            <TechBadge key={tag} name={tag} />
           ))}
         </div>
 

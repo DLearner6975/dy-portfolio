@@ -11,11 +11,11 @@ export function Projects() {
         <SectionHeader
           eyebrow="Selected work"
           title="Systems, not demos"
-          description="Two pieces of evidence: production delivery for a federal client, and a personal application that runs from the UI to SQL Server."
+          description="Public write-ups for Viber Hotspot, Pikachu and Friends, and this portfolio site."
         />
 
         <div className="flex flex-col gap-8">
-          {featuredCaseStudies.map((study) => (
+          {featuredCaseStudies.slice(0, 2).map((study) => (
             <article
               key={study.slug}
               className="overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm md:p-8"
@@ -72,7 +72,7 @@ export function Projects() {
             to="/work"
             className="text-sm font-semibold text-primary hover:underline"
           >
-            All work, including the frontend sample and the AI portfolio project
+            All work
           </Link>
         </div>
       </div>

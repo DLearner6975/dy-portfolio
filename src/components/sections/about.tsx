@@ -1,16 +1,16 @@
 import { SectionHeader } from '@/components/ui/section-header'
 import { ElevatedCard } from '@/components/ui/elevated-card'
 import { aboutContent, aboutHighlights } from '@/lib/data'
-import { Building2, Gauge, Activity } from 'lucide-react'
+import { Code2, Lightbulb, Users } from 'lucide-react'
 
-const icons = [Building2, Gauge, Activity]
+const icons = [Code2, Lightbulb, Users]
 
 export function About() {
   return (
     <section id="about" className="relative py-24 md:py-32">
       <div className="pointer-events-none absolute inset-0 bg-radial-glow opacity-30" />
       <div className="relative mx-auto max-w-7xl px-6">
-        <SectionHeader eyebrow="About" title="Engineering With Purpose" />
+        <SectionHeader eyebrow="About Me" title="Engineering With Purpose" />
 
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           <div className="animate-fade-in-up space-y-6">
@@ -27,16 +27,16 @@ export function About() {
             ))}
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             {aboutHighlights.map((highlight, index) => {
-              const Icon = icons[index] ?? Building2
+              const Icon = icons[index] ?? Code2
               return (
                 <ElevatedCard
                   key={highlight.title}
                   className="animate-fade-in-up p-6"
                   style={{ animationDelay: `${(index + 1) * 150}ms` }}
                 >
-                  <div className="relative mb-4 inline-flex rounded-xl bg-primary/10 p-3 text-primary shadow-[0_0_20px_-8px_var(--glow)] ring-1 ring-primary/10">
+                  <div className="relative mb-4 inline-flex rounded-xl bg-primary/10 p-3 text-primary shadow-[0_0_20px_-8px_var(--glow)] ring-1 ring-primary/10 backdrop-blur-sm transition-all group-hover:bg-primary/15 group-hover:ring-primary/25">
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="relative text-lg font-bold text-foreground">

@@ -46,7 +46,7 @@ export function ExperienceSection({
           <div className="h-px flex-1 bg-border" />
         </div>
 
-        {techFilter.length > 0 ? (
+        {!!techFilter.length && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-full border border-primary/40 bg-primary/10 px-4 py-2">
             <p className="text-sm font-medium text-primary">
               Filtering: {techFilter.join(', ')}
@@ -59,7 +59,7 @@ export function ExperienceSection({
               Clear
             </button>
           </div>
-        ) : null}
+        )}
 
         <div className="hidden gap-6 md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)]">
           <div
@@ -171,7 +171,7 @@ export function ExperienceSection({
                     ▾
                   </span>
                 </button>
-                {open ? (
+                {open && (
                   <div className="border-t border-border px-4 pb-4 pt-3">
                     <div className="flex flex-wrap gap-1.5">
                       {job.tags.map((t, ti) => (
@@ -190,7 +190,7 @@ export function ExperienceSection({
                       ))}
                     </ul>
                   </div>
-                ) : null}
+                )}
               </div>
             )
           })}
