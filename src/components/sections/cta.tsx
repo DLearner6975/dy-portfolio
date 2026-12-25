@@ -10,8 +10,9 @@ export function Cta() {
           Let's Build Something Together
         </h2>
         <p className="mx-auto mt-6 max-w-2xl animate-fade-in-up delay-100 text-balance text-lg text-muted-foreground">
-          Open to exciting opportunities and collaborations. Let's create
-          something amazing together.
+          Open to full-stack, frontend, backend, and AI-application roles.
+          The production record and the portfolio AI project are labeled
+          separately.
         </p>
         <div className="mt-10 animate-fade-in-up delay-200">
           <Link

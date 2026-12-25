@@ -1,5 +1,17 @@
 @import 'tailwindcss' source(none);
-@source "../src";
+@source "../src/routes";
+@source "../src/components/layout";
+@source "../src/components/sections";
+@source "../src/components/work";
+@source "../src/components/resume";
+@source "../src/components/contact-form.tsx";
+@source "../src/components/theme-toggle.tsx";
+@source "../src/components/ui/button.tsx";
+@source "../src/components/ui/input.tsx";
+@source "../src/components/ui/label.tsx";
+@source "../src/components/ui/textarea.tsx";
+@source "../src/components/ui/section-header.tsx";
+@source "../src/components/ui/elevated-card.tsx";
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
@@ -322,5 +334,22 @@
       oklch(0.72 0.14 85 / 12%) 0%,
       transparent 40%
     );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in-up,
+  .animate-fade-in,
+  .animate-slide-in-right,
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-gradient {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

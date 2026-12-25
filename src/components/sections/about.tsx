@@ -1,25 +1,9 @@
 import { SectionHeader } from '@/components/ui/section-header'
 import { ElevatedCard } from '@/components/ui/elevated-card'
-import { aboutContent } from '@/lib/data'
+import { aboutContent, aboutHighlights } from '@/lib/data'
 import { Code2, Lightbulb, Users } from 'lucide-react'
 
-const highlights = [
-  {
-    icon: Code2,
-    title: 'Clean Code',
-    description: 'Elegant, maintainable solutions that stand the test of time.',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Fast Learner',
-    description: 'Adapts quickly to new languages, frameworks, and platforms.',
-  },
-  {
-    icon: Users,
-    title: 'Team Player',
-    description: 'Collaborates effectively and values shared understanding.',
-  },
-]
+const icons = [Code2, Lightbulb, Users]
 
 export function About() {
   return (
@@ -33,9 +17,9 @@ export function About() {
             <p className="text-xl font-medium leading-relaxed text-foreground md:text-2xl">
               {aboutContent.headline}
             </p>
-            {aboutContent.paragraphs.map((paragraph, index) => (
+            {aboutContent.paragraphs.map((paragraph) => (
               <p
-                key={index}
+                key={paragraph}
                 className="text-base leading-relaxed text-muted-foreground md:text-lg"
               >
                 {paragraph}
@@ -44,8 +28,8 @@ export function About() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {highlights.map((highlight, index) => {
-              const Icon = highlight.icon
+            {aboutHighlights.map((highlight, index) => {
+              const Icon = icons[index] ?? Code2
               return (
                 <ElevatedCard
                   key={highlight.title}
