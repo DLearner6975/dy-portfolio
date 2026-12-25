@@ -12,7 +12,7 @@ import appCss from '../styles.css?url'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import { ThemeProvider, themeInitScript } from '@/components/theme-provider'
-import { OG_IMAGE_ALT, OG_IMAGE_URL, SITE_URL } from '@/lib/site'
+import { OG_IMAGE_ALT, getOgImageUrl, getOgPageUrl } from '@/lib/site'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
@@ -77,49 +77,54 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      {
-        title: 'Doran Yilla | Full-Stack Software Engineer',
-      },
-      {
-        name: 'description',
-        content:
-          'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
-      },
-      { name: 'author', content: 'Doran Yilla' },
-      {
-        property: 'og:title',
-        content: 'Doran Yilla | Full-Stack Software Engineer',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
-      },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: SITE_URL },
-      { property: 'og:site_name', content: 'Doran Yilla' },
-      { property: 'og:image', content: OG_IMAGE_URL },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: OG_IMAGE_ALT },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:site', content: '@DoranYilla' },
-      { name: 'twitter:image', content: OG_IMAGE_URL },
-      { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
-    ],
-    links: [
-      {
-        rel: 'stylesheet',
-        href: appCss,
-      },
-      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
-    ],
-  }),
+  head: () => {
+    const ogImageUrl = getOgImageUrl()
+    const ogPageUrl = getOgPageUrl()
+
+    return {
+      meta: [
+        { charSet: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+          title: 'Doran Yilla | Full-Stack Software Engineer',
+        },
+        {
+          name: 'description',
+          content:
+            'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
+        },
+        { name: 'author', content: 'Doran Yilla' },
+        {
+          property: 'og:title',
+          content: 'Doran Yilla | Full-Stack Software Engineer',
+        },
+        {
+          property: 'og:description',
+          content:
+            'Doran Yilla is a full-stack software engineer with 10+ years delivering React, Next.js, Node.js, and .NET applications for enterprise and public-sector clients, including the U.S. Geological Survey.',
+        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:url', content: ogPageUrl },
+        { property: 'og:site_name', content: 'Doran Yilla' },
+        { property: 'og:image', content: ogImageUrl },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: OG_IMAGE_ALT },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:site', content: '@DoranYilla' },
+        { name: 'twitter:image', content: ogImageUrl },
+        { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
+      ],
+      links: [
+        {
+          rel: 'stylesheet',
+          href: appCss,
+        },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      ],
+    }
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
